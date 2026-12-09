@@ -1,3 +1,5 @@
+windows-x86_64-9.0.9
+windows-x86_64-enterprise-9.0.9
 windows-x86_64-9.0.8
 windows-x86_64-enterprise-9.0.8
 windows-x86_64-9.0.7
@@ -8,6 +10,8 @@ windows-x86_64-9.0.2
 windows-x86_64-enterprise-9.0.2
 windows-x86_64-9.0.0-rc0
 windows-x86_64-enterprise-9.0.0-rc0
+windows-x86_64-8.3.18
+windows-x86_64-enterprise-8.3.18
 windows-x86_64-8.3.17
 windows-x86_64-enterprise-8.3.17
 windows-x86_64-8.3.16
@@ -132,6 +136,8 @@ windows-x86_64-8.1.0-rc0
 windows-x86_64-enterprise-8.1.0-rc0
 windows-x86_64-8.1.0-alpha3
 windows-x86_64-enterprise-8.1.0-alpha3
+windows-x86_64-8.0.40
+windows-x86_64-enterprise-8.0.40
 windows-x86_64-8.0.38
 windows-x86_64-enterprise-8.0.38
 windows-x86_64-8.0.37
@@ -350,6 +356,8 @@ windows-x86_64-7.1.0-rc0
 windows-x86_64-enterprise-7.1.0-rc0
 windows-x86_64-7.1.0-alpha0
 windows-x86_64-enterprise-7.1.0-alpha0
+windows-x86_64-7.0.50
+windows-x86_64-enterprise-7.0.50
 windows-x86_64-7.0.48
 windows-x86_64-enterprise-7.0.48
 windows-x86_64-7.0.45
