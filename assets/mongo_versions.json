@@ -9162,6 +9162,7 @@
             "production_release": true,
             "public_githash": "3b8a5e1f78cf7b94c40a78ad3fe93708cdca8323",
             "release_candidate": false,
+            "user_warning": "MongoDB version 8.3.13 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A> and consider upgrading to the latest version",
             "version": "8.3.13"
         },
         {
@@ -10037,7 +10038,7 @@
             "production_release": true,
             "public_githash": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.3.11 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.3.11 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.3.11"
         },
         {
@@ -10913,7 +10914,7 @@
             "production_release": true,
             "public_githash": "bda20363f116669470fd2e5a2cb7748548747ddb",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.3.9 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.3.9 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.3.9"
         },
         {
@@ -11789,7 +11790,7 @@
             "production_release": true,
             "public_githash": "35e8c8a57f78157ed9fac1a9e90ee6c1818adab6",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.3.8 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.3.8 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.3.8"
         },
         {
@@ -12665,7 +12666,7 @@
             "production_release": true,
             "public_githash": "527067edda13efcac3d257b3cdb1c510c57b3c6e",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.3.7 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.3.7 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.3.7"
         },
         {
@@ -15127,7 +15128,7 @@
             "production_release": true,
             "public_githash": "e218b5151154a32364397c2c00c3f806d68e83ba",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.3.4 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.3.4 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.3.4"
         },
         {
@@ -15921,7 +15922,7 @@
             "production_release": true,
             "public_githash": "065930ba70a49b0347dc5b8f0c04851770a68af2",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.3.3 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.3.3 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.3.3"
         },
         {
@@ -17508,7 +17509,7 @@
             "production_release": true,
             "public_githash": "c531abff36f228c5ff24735ddf31a23536716ab0",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.3.2 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.3.2 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.3.2"
         },
         {
@@ -18302,7 +18303,7 @@
             "production_release": true,
             "public_githash": "cd88685188c144d7ad458b1917278ce3b14ed921",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.3.1 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.3.1 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.3.1"
         },
         {
@@ -19889,7 +19890,7 @@
             "production_release": true,
             "public_githash": "0f29b043a58fdd251ce0a0b32754b8459613c933",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.3.0 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.3.0 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.3.0"
         },
         {
@@ -58993,6 +58994,7 @@
             "production_release": true,
             "public_githash": "51db4515a6597aedcf6188ee4e48a27e65b065ae",
             "release_candidate": false,
+            "user_warning": "MongoDB version 8.0.34 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A> and consider upgrading to the latest version",
             "version": "8.0.34"
         },
         {
@@ -59868,7 +59870,7 @@
             "production_release": true,
             "public_githash": "f9eb55a7cc900f33a722a5b32a0fdbf54385c749",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.32 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.32 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.32"
         },
         {
@@ -60744,7 +60746,7 @@
             "production_release": true,
             "public_githash": "360770fbc9b6a893748150d2ab2799e119b9fac9",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.30 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.30 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.30"
         },
         {
@@ -61620,7 +61622,7 @@
             "production_release": true,
             "public_githash": "559d67c651f7393e62757234a0b25cb7a8622148",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.29 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.29 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.29"
         },
         {
@@ -62480,7 +62482,7 @@
             "production_release": true,
             "public_githash": "cd6fc9b3b7cf87ff2bbca0af67382ac407fc682a",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.28 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.28 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.28"
         },
         {
@@ -64924,7 +64926,7 @@
             "production_release": true,
             "public_githash": "feca9bec037cc018d9b398a30e7bc8ab22d4aa2b",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.26 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.26 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.26"
         },
         {
@@ -65718,7 +65720,7 @@
             "production_release": true,
             "public_githash": "4b84a27aadc527936d92d17d31707f8361de8af7",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.25 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.25 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.25"
         },
         {
@@ -66512,7 +66514,7 @@
             "production_release": true,
             "public_githash": "d0ad95914a3351a12faf03ba35d41c43bc6feb7e",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.24 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.24 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.24"
         },
         {
@@ -68099,7 +68101,7 @@
             "production_release": true,
             "public_githash": "e1c5eb1c5d29781674274ced38871c117967302e",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.23 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.23 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.23"
         },
         {
@@ -68893,7 +68895,7 @@
             "production_release": true,
             "public_githash": "08e0c4612b855c4e73385c2ec838588f82d8a19b",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.21 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.21 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.21"
         },
         {
@@ -71273,7 +71275,7 @@
             "production_release": true,
             "public_githash": "05009bb976757189fd9bff4cebc5d803a6737a95",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.20 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.20 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.20"
         },
         {
@@ -72860,7 +72862,7 @@
             "production_release": true,
             "public_githash": "1078adc56c95b973b74be3a4c41684ab2bba6140",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.19 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.19 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.19"
         },
         {
@@ -73654,7 +73656,7 @@
             "production_release": true,
             "public_githash": "af851bae82a9fc9d93657f9707a845990460898e",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.18 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.18 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.18"
         },
         {
@@ -74448,7 +74450,7 @@
             "production_release": true,
             "public_githash": "fe4a0b8cf49fd664128bcf668c046292c8e8eb80",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.17 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.17 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.17"
         },
         {
@@ -75242,7 +75244,7 @@
             "production_release": true,
             "public_githash": "6649991c993da79c269e52beec51274bf53fbb98",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.16 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.16 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.16"
         },
         {
@@ -76829,7 +76831,7 @@
             "production_release": true,
             "public_githash": "fcd5541703ba91fc072ac69d1c37897dad8f98e5",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.15 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.15 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.15"
         },
         {
@@ -77623,7 +77625,7 @@
             "production_release": true,
             "public_githash": "667c242e00609bae2ddb7fe30c0ed9cca3320bdb",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.14 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.14 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.14"
         },
         {
@@ -80003,7 +80005,7 @@
             "production_release": true,
             "public_githash": "6a7c140ee43487f6b596c4825ab3c29451ab9cad",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.13 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.13 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.13"
         },
         {
@@ -82383,7 +82385,7 @@
             "production_release": true,
             "public_githash": "b3376e3afaf24394ed0ab2554b280f65e50bca5b",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.12 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.12 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.12"
         },
         {
@@ -83970,7 +83972,7 @@
             "production_release": true,
             "public_githash": "9730cd82e1688c7f62b2209633c36d67b7ccc0ca",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.11 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.11 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.11"
         },
         {
@@ -84764,7 +84766,7 @@
             "production_release": true,
             "public_githash": "a25a91f17ac7d38e530defb84840cef26964f0bd",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.10 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.10 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.10"
         },
         {
@@ -87144,7 +87146,7 @@
             "production_release": true,
             "public_githash": "752f3754996f85fafc08382e931033891405f7b6",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.9 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-92806\">SERVER-92806</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-96107\">SERVER-96107</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.9 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-92806\">SERVER-92806</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-96107\">SERVER-96107</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.9"
         },
         {
@@ -87938,7 +87940,7 @@
             "production_release": true,
             "public_githash": "62af66fec9d9f0f2c4851b3a540267250608b6fd",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.8 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-92806\">SERVER-92806</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-96107\">SERVER-96107</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.8 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-92806\">SERVER-92806</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-96107\">SERVER-96107</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.8"
         },
         {
@@ -88732,7 +88734,7 @@
             "production_release": true,
             "public_githash": "f2b89463945f47376156f270dbf193f74484a623",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.7 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-92806\">SERVER-92806</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-96107\">SERVER-96107</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103328\">SERVER-103328</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.7 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-92806\">SERVER-92806</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-96107\">SERVER-96107</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103328\">SERVER-103328</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.7"
         },
         {
@@ -89474,7 +89476,7 @@
             "production_release": true,
             "public_githash": "1726bc39e585c858ed984dc9dce620f43684ed10",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.6 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-92806\">SERVER-92806</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-96107\">SERVER-96107</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103328\">SERVER-103328</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.6 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-92806\">SERVER-92806</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-96107\">SERVER-96107</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103328\">SERVER-103328</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.6"
         },
         {
@@ -90957,7 +90959,7 @@
             "production_release": true,
             "public_githash": "07391eabd130b66d493b22cf46cb258acd7f290f",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.5 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-92806\">SERVER-92806</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-96107\">SERVER-96107</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103328\">SERVER-103328</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.5 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-92806\">SERVER-92806</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-96107\">SERVER-96107</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103328\">SERVER-103328</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.5"
         },
         {
@@ -93181,7 +93183,7 @@
             "production_release": true,
             "public_githash": "3921bf537153dbdd3f9181aceb61ea0e4a057471",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.4 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-92806\">SERVER-92806</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-96107\">SERVER-96107</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-97860\">SERVER-97860</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103328\">SERVER-103328</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.4 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-92806\">SERVER-92806</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-96107\">SERVER-96107</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-97860\">SERVER-97860</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103328\">SERVER-103328</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.4"
         },
         {
@@ -94664,7 +94666,7 @@
             "production_release": true,
             "public_githash": "2640cbf824adfbdc7412a4458dc378ac8896b509",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.3 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-89529\">SERVER-89529</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-92806\">SERVER-92806</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94559\">SERVER-94559</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-95067\">SERVER-95067</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-96107\">SERVER-96107</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-97860\">SERVER-97860</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-99527\">SERVER-99527</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103328\">SERVER-103328</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.3 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-89529\">SERVER-89529</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-92806\">SERVER-92806</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94559\">SERVER-94559</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-95067\">SERVER-95067</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-96107\">SERVER-96107</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-97860\">SERVER-97860</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-99527\">SERVER-99527</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103328\">SERVER-103328</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.3"
         },
         {
@@ -95406,7 +95408,7 @@
             "production_release": true,
             "public_githash": "2448d5d70cd5ca74e5e52b616be0f015981bbbd4",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.1 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-89529\">SERVER-89529</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-92806\">SERVER-92806</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94559\">SERVER-94559</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-95067\">SERVER-95067</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-96107\">SERVER-96107</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-97860\">SERVER-97860</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-99527\">SERVER-99527</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103328\">SERVER-103328</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.1 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-89529\">SERVER-89529</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-92806\">SERVER-92806</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94559\">SERVER-94559</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-95067\">SERVER-95067</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-96107\">SERVER-96107</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-97860\">SERVER-97860</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-99527\">SERVER-99527</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103328\">SERVER-103328</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.1"
         },
         {
@@ -96889,7 +96891,7 @@
             "production_release": true,
             "public_githash": "b41cda4fe697dce6fd9b83b3805362ccc02fbeb3",
             "release_candidate": false,
-            "user_warning": "MongoDB version 8.0.0 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-89529\">SERVER-89529</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-92806\">SERVER-92806</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94559\">SERVER-94559</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-95067\">SERVER-95067</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-96107\">SERVER-96107</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-97860\">SERVER-97860</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-99527\">SERVER-99527</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103328\">SERVER-103328</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
+            "user_warning": "MongoDB version 8.0.0 has a critical issue, if you are running this version in production, please familiarize yourself with <A HREF=\"https://jira.mongodb.org/browse/SERVER-85346\">SERVER-85346</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-89529\">SERVER-89529</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-92806\">SERVER-92806</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94315\">SERVER-94315</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-94559\">SERVER-94559</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-95067\">SERVER-95067</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-96107\">SERVER-96107</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-97860\">SERVER-97860</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-99527\">SERVER-99527</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103328\">SERVER-103328</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-103774\">SERVER-103774</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-105751\">SERVER-105751</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-106075\">SERVER-106075</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-109268\">SERVER-109268</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-110803\">SERVER-110803</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-111031\">SERVER-111031</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-112520\">SERVER-112520</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-113256\">SERVER-113256</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-121822\">SERVER-121822</A>, <A HREF=\"https://jira.mongodb.org/browse/SERVER-131802\">SERVER-131802</A>, and <A HREF=\"https://jira.mongodb.org/browse/SERVER-131805\">SERVER-131805</A> and consider upgrading to the latest version",
             "version": "8.0.0"
         },
         {
@@ -141967,7 +141969,7 @@
             "lts_release": true,
             "notes": "https://docs.mongodb.org/master/release-notes/7.0/",
             "production_release": true,
-            "public_githash": "1d048c2294aeba3b4fb21b8d1de1ed1735750a77",
+            "public_githash": "5204e0a2d4aeee64198d1d4bd3d3aa75a5da0ef8",
             "release_candidate": false,
             "version": "7.0.50"
         },
