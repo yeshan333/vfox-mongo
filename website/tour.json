@@ -1,0 +1,47 @@
+{
+  "duration": 46,
+  "steps": [
+    {
+      "at": 0,
+      "id": "intro",
+      "title": "MongoDB + mongosh",
+      "command": "",
+      "output": ""
+    },
+    {
+      "at": 4,
+      "id": "add",
+      "title": "vfox add",
+      "command": "repo=https://github.com/yeshan333/vfox-mongo\nvfox add --source \\\n  \"$repo/archive/refs/heads/main.zip\" mongo",
+      "output": "Add mongo plugin successfully!"
+    },
+    {
+      "at": 14,
+      "id": "install",
+      "title": "MONGOSH_VERSION",
+      "command": "MONGOSH_VERSION=2.8.3 \\\n  vfox install mongo@8.0.6",
+      "output": "[mongosh] Successfully installed mongosh 2.8.3\nInstall mongo@8.0.6 success!"
+    },
+    {
+      "at": 23,
+      "id": "server",
+      "title": "mongod --version",
+      "command": "vfox exec mongo@8.0.6 -- mongod --version",
+      "output": "db version v8.0.6"
+    },
+    {
+      "at": 29,
+      "id": "shell",
+      "title": "mongosh --version",
+      "command": "vfox exec mongo@8.0.6 -- mongosh --version",
+      "output": "2.8.3"
+    },
+    {
+      "at": 35,
+      "id": "offline",
+      "title": "mongosh --nodb",
+      "command": "vfox exec mongo@8.0.6 -- mongosh \\\n  --nodb --quiet --eval \\\n  'EJSON.stringify(NumberDecimal(\"12.50\"))'",
+      "output": "{\"$numberDecimal\":\"12.50\"}"
+    }
+  ]
+}
