@@ -74,9 +74,9 @@
         <figure>
           <p class="media-error" role="status" hidden>{{media_error}}</p>
           <div class="screen">
-            <video controls playsinline preload="none" width="1280" height="720" aria-label="{{video_name}}" data-duration="{{seconds}}" poster="{{asset_prefix}}assets/tour.webp">
-              <source src="{{asset_prefix}}assets/tour.mp4" type="video/mp4">
-              <source src="{{asset_prefix}}assets/tour.webm" type="video/webm">
+            <video controls muted playsinline preload="none" width="1280" height="720" aria-label="{{video_name}}" data-duration="{{seconds}}" poster="{{asset_prefix}}assets/tour.webp">
+              <source src="{{asset_prefix}}assets/tour.mp4" type='video/mp4; codecs="avc1.64001f, mp4a.40.2"'>
+              <source src="{{asset_prefix}}assets/tour.webm" type='video/webm; codecs="vp9, opus"'>
               <track kind="captions" srclang="{{lang}}" label="{{track_label}}" src="{{asset_prefix}}assets/tour.{{locale}}.vtt" default>
               <track kind="captions" srclang="{{language_lang}}" label="{{other_label}}" src="{{asset_prefix}}assets/tour.{{other}}.vtt">
               <a href="{{asset_prefix}}assets/tour.mp4">{{video_download}}</a>
@@ -87,7 +87,15 @@
           </div>
           <figcaption>
             <span>{{captions}}</span>
-            <a href="{{asset_prefix}}assets/tour.mp4" download="vfox-mongo.mp4">{{video_download}} <span aria-hidden="true">↓</span></a>
+            <button type="button" class="music" hidden aria-pressed="false"
+                    data-on="{{music_on}}" data-off="{{music_off}}">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
+                <path d="M9 17V5l12-2v12M9 9l12-2"/>
+                <ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="18" cy="15.5" rx="3" ry="2.5"/>
+              </svg>
+              {{music_label}} <span aria-hidden="true">{{music_off}}</span>
+            </button>
+            <a href="{{asset_prefix}}assets/tour.mp4" download="vfox-mongo.mp4" aria-label="{{video_download}}" title="{{video_download}}">MP4 <span aria-hidden="true">↓</span></a>
             <a href="{{asset_prefix}}assets/tour.webm" download="vfox-mongo.webm">WebM <span aria-hidden="true">↓</span></a>
             <div class="track-files">
               <a href="{{asset_prefix}}assets/tour.{{locale}}.vtt" download="vfox-mongo-{{locale}}.vtt"

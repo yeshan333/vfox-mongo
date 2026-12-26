@@ -46,10 +46,14 @@ class PublishedTourTests(unittest.TestCase):
                 self.assertEqual(canonical, "https://shansan.top/vfox-mongo/" + suffix)
                 video, = page.tags("video")
                 self.assertIn("controls", video)
+                self.assertIn("muted", video)
                 self.assertNotIn("autoplay", video)
                 self.assertEqual(video["preload"], "none")
                 self.assertTrue((path.parent / video["poster"]).is_file())
-                self.assertEqual([a["type"] for a in page.tags("source")], ["video/mp4", "video/webm"])
+                self.assertEqual(
+                    [a["type"] for a in page.tags("source")],
+                    ['video/mp4; codecs="avc1.64001f, mp4a.40.2"', 'video/webm; codecs="vp9, opus"'],
+                )
                 tracks = page.tags("track")
                 self.assertEqual({t["srclang"] for t in tracks}, {"en", "zh-CN"})
                 self.assertEqual([t["srclang"] for t in tracks if "default" in t], [lang])

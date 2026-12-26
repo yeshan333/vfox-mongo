@@ -125,6 +125,7 @@ video.addEventListener("timeupdate", () => highlight(video.currentTime));
 
 const transcript = document.querySelector(".transcript");
 function showTranscript() {
+  music.hidden = true;
   const player = document.querySelector(".player");
   player.querySelector(".screen").hidden = true;
   // A cached page may still have the previous markup.
@@ -142,8 +143,27 @@ function showTranscript() {
   }
 }
 
+const music = document.querySelector(".music");
+function syncMusic() {
+  const on = !video.muted && video.volume > 0;
+  music.setAttribute("aria-pressed", String(on));
+  music.querySelector("span").textContent = on ? music.dataset.on : music.dataset.off;
+}
+
 const sources = [...video.querySelectorAll("source")];
 if (sources.some(source => video.canPlayType(source.type))) {
+  music.addEventListener("click", () => {
+    if (video.volume === 0) {
+      video.volume = 0.5;
+      video.muted = false;
+    } else {
+      video.muted = !video.muted;
+    }
+    syncMusic();
+  });
+  video.addEventListener("volumechange", syncMusic);
+  syncMusic();
+  music.hidden = false;
   // A failed MP4 can still fall through to WebM. Source errors do not bubble.
   sources.at(-1).addEventListener("error", showTranscript, { once: true });
   video.addEventListener("error", showTranscript, { once: true });
