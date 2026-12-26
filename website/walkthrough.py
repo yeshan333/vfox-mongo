@@ -42,10 +42,15 @@ def chapters(tour, messages):
         raise ValueError("The three command samples need matching chapters")
 
 
+def protect_versions(markup):
+    # Cloudflare can mistake mongo@8.0.6 for an email and hide it without JS.
+    return f"<!--email_off-->{markup}<!--/email_off-->" if "@" in markup else markup
+
+
 def shell_html(command):
     # Keep -- and --flags together on narrow screens. Allow breaks in long calls.
     escaped = escape(command).replace("(", "(<wbr>")
-    return re.sub(r"(?<!\S)--[\w-]*", r"<span>\g<0></span>", escaped)
+    return protect_versions(re.sub(r"(?<!\S)--[\w-]*", r"<span>\g<0></span>", escaped))
 
 
 def render_tour(tour, messages, track):
@@ -63,10 +68,11 @@ def render_tour(tour, messages, track):
         )
         terminal = ""
         if step["command"]:
+            output = protect_versions(escape(step["output"]))
             terminal = (
                 f'<div class="command-block"><div class="command-title"><span>Bash</span>{copy}</div>'
                 f'<pre><code>{shell_html(step["command"])}</code></pre>'
-                f'<samp><span>{escape(messages["result"])}</span>{escape(step["output"])}</samp></div>'
+                f'<samp><span>{escape(messages["result"])}</span>{output}</samp></div>'
             )
         transcript.append(
             f'<li><h3><time datetime="PT{at}S">{time}</time> {title}</h3><p>{cue}</p>{terminal}</li>'

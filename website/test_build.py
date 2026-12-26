@@ -4,6 +4,7 @@ import html
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 
@@ -99,3 +100,21 @@ class PublishedTourTests(unittest.TestCase):
                         panel = panels[tab["aria-controls"]]
                         self.assertEqual(tab["data-tab"], panel["data-panel"])
                         self.assertNotIn("hidden", panel)
+
+    def test_version_pins_remain_readable_without_cloudflare_javascript(self):
+        def contents(source, pattern):
+            blocks = re.findall(pattern, source, flags=re.S)
+            return [html.unescape(re.sub(r"<[^>]+>", "", block)) for block in blocks]
+
+        config = json.loads((build.ROOT / "site.json").read_text())
+        commands = [value for key, value in config.items() if key.endswith("_code")]
+        commands += [step["command"] for step in self.steps if step["command"]]
+        commands += [step["command"] for step in self.steps if step["id"] in {"server", "shell", "offline"}]
+        terminal = commands + [step["output"] for step in self.steps]
+        pins = [line for line in terminal if "@" in line]
+        for _, _, suffix, path, _ in self.pages():
+            with self.subTest(route=suffix):
+                source = path.read_text(encoding="utf-8")
+                self.assertCountEqual(contents(source, r"<code>(.*?)</code>"), commands)
+                # Only the versioned commands and their output should opt out.
+                self.assertCountEqual(contents(source, r"<!--email_off-->(.*?)<!--/email_off-->"), pins)
