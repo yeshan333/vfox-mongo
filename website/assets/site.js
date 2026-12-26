@@ -1,5 +1,6 @@
 "use strict";
 
+const params = new URLSearchParams(location.search);
 const labels = JSON.parse(document.body.dataset.copy);
 const statusLine = document.getElementById("copy-status");
 let statusTimer;
@@ -38,7 +39,8 @@ function setUpTabs(group) {
       panel.toggleAttribute(group.dataset.switcher === "sample" ? "inert" : "hidden", !chosen);
     }
   }
-  select(tabs[0]);
+  const key = params.get(group.dataset.switcher);
+  select(tabs.find(tab => tab.dataset.tab === key) || tabs[0]);
 }
 
 for (const group of document.querySelectorAll("[data-switcher]")) setUpTabs(group);
@@ -79,13 +81,21 @@ function highlight(seconds) {
   }
 }
 
-function openVideo(seconds) {
+function openVideo(seconds, resumePaused = false) {
   play.hidden = true;
   video.controls = true;
   // Move one frame inside a chapter so browsers don't show the previous cue.
-  requestedTime = seconds ? seconds + 0.05 : 0;
+  requestedTime = resumePaused || !seconds ? seconds : seconds + 0.05;
   if (video.readyState >= 1) video.currentTime = requestedTime;
   highlight(requestedTime);
+  if (resumePaused) {
+    if (!video.readyState) {
+      video.preload = "metadata";
+      video.load();
+    }
+    return;
+  }
+  history.replaceState(history.state, "", "#tour");
   video.play().catch(() => {
     // Keep native controls and the download available if playback is blocked.
     video.controls = true;
@@ -105,6 +115,8 @@ if (video.canPlayType("video/mp4") || video.canPlayType("video/webm")) {
   chapters.hidden = false;
   play.hidden = false;
   highlight(0);
+  const time = Number(params.get("t"));
+  if (time > 0 && time < Number(video.dataset.duration)) openVideo(time, true);
   play.addEventListener("click", () => {
     openVideo(0);
     video.focus({ preventScroll: true });
@@ -114,10 +126,7 @@ if (video.canPlayType("video/mp4") || video.canPlayType("video/webm")) {
       if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
       openVideo(Number(control.dataset.seek));
-      if (control.tagName === "A") {
-        history.replaceState(null, "", "#tour");
-        video.focus({ preventScroll: true });
-      }
+      if (control.tagName === "A") video.focus({ preventScroll: true });
       if (control.tagName === "A" && innerHeight > video.clientHeight + 240) {
         document.getElementById("tour").scrollIntoView({ block: "start" });
       } else {
@@ -127,7 +136,18 @@ if (video.canPlayType("video/mp4") || video.canPlayType("video/webm")) {
   }
 }
 
+// Carry only the visitor's selections. An ordinary visit never preloads a movie.
 const language = document.querySelector(".language");
+const destination = new URL(language.href);
 language.addEventListener("click", () => {
-  language.hash = location.hash;
+  const target = new URL(destination);
+  target.hash = location.hash;
+  for (const group of document.querySelectorAll("[data-switcher]")) {
+    const selected = group.querySelector('[aria-selected="true"]');
+    if (selected !== group.querySelector("[data-tab]")) {
+      target.searchParams.set(group.dataset.switcher, selected.dataset.tab);
+    }
+  }
+  if (video.currentTime > 0 && !video.ended) target.searchParams.set("t", video.currentTime.toFixed(2));
+  language.href = target.href;
 });
