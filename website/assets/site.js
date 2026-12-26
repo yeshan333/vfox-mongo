@@ -1,62 +1,153 @@
 "use strict";
 
+const params = new URLSearchParams(location.search);
 const labels = JSON.parse(document.body.dataset.copy);
-const tabs = [...document.querySelectorAll("[data-tab]")];
-const panels = [...document.querySelectorAll("[data-panel]")];
-document.body.classList.add("enhanced");
-document.querySelector(".manager-tabs").setAttribute("role", "tablist");
+const statusLine = document.getElementById("copy-status");
+let statusTimer;
 
-function selectManager(tab) {
-  for (const item of tabs) {
-    const selected = item === tab;
-    item.setAttribute("role", "tab");
-    item.setAttribute("aria-selected", String(selected));
-    item.tabIndex = selected ? 0 : -1;
-  }
-  for (const panel of panels) {
+function setUpTabs(group) {
+  const list = group.querySelector(".tabs");
+  const tabs = [...list.querySelectorAll("[data-tab]")];
+  list.setAttribute("role", "tablist");
+  for (const tab of tabs) {
+    tab.setAttribute("role", "tab");
+    const panel = document.getElementById(tab.getAttribute("aria-controls"));
     panel.setAttribute("role", "tabpanel");
-    panel.hidden = panel.dataset.panel !== tab.dataset.tab;
+    panel.setAttribute("aria-labelledby", tab.id);
     panel.tabIndex = 0;
+    tab.addEventListener("click", () => select(tab));
+    tab.addEventListener("keydown", event => {
+      const index = tabs.indexOf(tab);
+      const next = {
+        ArrowRight: (index + 1) % tabs.length,
+        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+        Home: 0, End: tabs.length - 1
+      }[event.key];
+      if (!Number.isInteger(next)) return;
+      event.preventDefault();
+      select(tabs[next]);
+      tabs[next].focus();
+    });
+  }
+  function select(active) {
+    for (const tab of tabs) {
+      const chosen = tab === active;
+      tab.setAttribute("aria-selected", String(chosen));
+      tab.tabIndex = chosen ? 0 : -1;
+      // Stack dormant samples behind the current one so a longer command never moves the tabs.
+      const panel = document.getElementById(tab.getAttribute("aria-controls"));
+      panel.toggleAttribute(group.dataset.switcher === "sample" ? "inert" : "hidden", !chosen);
+    }
+  }
+  const key = params.get(group.dataset.switcher);
+  select(tabs.find(tab => tab.dataset.tab === key) || tabs[0]);
+}
+
+for (const group of document.querySelectorAll("[data-switcher]")) setUpTabs(group);
+
+for (const button of document.querySelectorAll(".copy")) {
+  let reset;
+  button.addEventListener("click", async () => {
+    const code = button.closest(".command-block").querySelector("code");
+    clearTimeout(reset);
+    clearTimeout(statusTimer);
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = labels.copied;
+      statusLine.textContent = labels.copied;
+    } catch {
+      window.getSelection()?.selectAllChildren(code);
+      statusLine.textContent = labels.copy_error;
+    }
+    reset = setTimeout(() => { button.textContent = labels.copy; }, 2000);
+    statusTimer = setTimeout(() => { statusLine.textContent = ""; }, 3500);
+  });
+}
+document.body.classList.add("enhanced");
+
+const video = document.querySelector("video");
+const play = document.querySelector(".play");
+const chapters = document.querySelector(".chapters");
+const buttons = [...chapters.querySelectorAll("button")];
+let active;
+let requestedTime = 0;
+
+function highlight(seconds) {
+  const current = buttons.filter(button => Number(button.dataset.seek) <= seconds).pop();
+  if (current !== active) {
+    active?.removeAttribute("aria-current");
+    current?.setAttribute("aria-current", "step");
+    active = current;
   }
 }
 
-for (const tab of tabs) {
-  tab.addEventListener("click", () => selectManager(tab));
-  tab.addEventListener("keydown", (event) => {
-    let target;
-    if (event.key === "ArrowRight") target = tabs[(tabs.indexOf(tab) + 1) % tabs.length];
-    if (event.key === "ArrowLeft") target = tabs[(tabs.indexOf(tab) + tabs.length - 1) % tabs.length];
-    if (event.key === "Home") target = tabs[0];
-    if (event.key === "End") target = tabs[tabs.length - 1];
-    if (target) {
+function openVideo(seconds, resumePaused = false) {
+  play.hidden = true;
+  video.controls = true;
+  // Move one frame inside a chapter so browsers don't show the previous cue.
+  requestedTime = resumePaused || !seconds ? seconds : seconds + 0.05;
+  if (video.readyState >= 1) video.currentTime = requestedTime;
+  highlight(requestedTime);
+  if (resumePaused) {
+    if (!video.readyState) {
+      video.preload = "metadata";
+      video.load();
+    }
+    return;
+  }
+  history.replaceState(history.state, "", "#tour");
+  video.play().catch(() => {
+    // Keep native controls and the download available if playback is blocked.
+    video.controls = true;
+  });
+}
+
+video.addEventListener("loadedmetadata", () => {
+  if (requestedTime) video.currentTime = requestedTime;
+  if (![...video.textTracks].some(track => track.mode === "showing")) {
+    video.querySelector("track[default]").track.mode = "showing";
+  }
+}, { once: true });
+video.addEventListener("timeupdate", () => highlight(video.currentTime));
+
+if (video.canPlayType("video/mp4") || video.canPlayType("video/webm")) {
+  video.controls = false;
+  chapters.hidden = false;
+  play.hidden = false;
+  highlight(0);
+  const time = Number(params.get("t"));
+  if (time > 0 && time < Number(video.dataset.duration)) openVideo(time, true);
+  play.addEventListener("click", () => {
+    openVideo(0);
+    video.focus({ preventScroll: true });
+  });
+  for (const control of document.querySelectorAll("[data-seek]")) {
+    control.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
-      selectManager(target);
-      target.focus();
-    }
-  });
-}
-selectManager(tabs[0]);
-
-for (const button of document.querySelectorAll(".copy-button")) {
-  button.addEventListener("click", async () => {
-    const code = button.closest(".command-block").querySelector("code").textContent;
-    const status = document.getElementById("copy-status");
-    try {
-      await navigator.clipboard.writeText(code);
-      button.textContent = labels.copied;
-      status.textContent = labels.copied;
-      setTimeout(() => { button.textContent = labels.copy; }, 1800);
-    } catch {
-      status.textContent = labels.copy_error;
-    }
-  });
+      openVideo(Number(control.dataset.seek));
+      if (control.tagName === "A") video.focus({ preventScroll: true });
+      if (control.tagName === "A" && innerHeight > video.clientHeight + 240) {
+        document.getElementById("tour").scrollIntoView({ block: "start" });
+      } else {
+        video.scrollIntoView({ block: "nearest" });
+      }
+    });
+  }
 }
 
-// Preserve the section when switching between the fully rendered locale routes.
-for (const link of document.querySelectorAll("[data-language]")) {
-  link.addEventListener("click", () => {
-    const target = new URL(link.getAttribute("href"), location.href);
-    target.hash = location.hash;
-    link.href = target.href;
-  });
-}
+// Carry only the visitor's selections. An ordinary visit never preloads a movie.
+const language = document.querySelector(".language");
+const destination = new URL(language.href);
+language.addEventListener("click", () => {
+  const target = new URL(destination);
+  target.hash = location.hash;
+  for (const group of document.querySelectorAll("[data-switcher]")) {
+    const selected = group.querySelector('[aria-selected="true"]');
+    if (selected !== group.querySelector("[data-tab]")) {
+      target.searchParams.set(group.dataset.switcher, selected.dataset.tab);
+    }
+  }
+  if (video.currentTime > 0 && !video.ended) target.searchParams.set("t", video.currentTime.toFixed(2));
+  language.href = target.href;
+});
