@@ -84,7 +84,17 @@
               <svg viewBox="0 0 20 20" width="28" height="28" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg>
             </button>
           </div>
-          <figcaption><span>{{captions}}</span><a href="{{asset_prefix}}assets/tour.mp4" download="vfox-mongo.mp4">{{video_download}} <span aria-hidden="true">↓</span></a></figcaption>
+          <figcaption>
+            <span>{{captions}}</span>
+            <a href="{{asset_prefix}}assets/tour.mp4" download="vfox-mongo.mp4">{{video_download}} <span aria-hidden="true">↓</span></a>
+            <a href="{{asset_prefix}}assets/tour.webm" download="vfox-mongo.webm">WebM <span aria-hidden="true">↓</span></a>
+            <div class="track-files">
+              <a href="{{asset_prefix}}assets/tour.{{locale}}.vtt" download="vfox-mongo-{{locale}}.vtt"
+                 lang="{{lang}}" hreflang="{{lang}}">{{track_label}} VTT <span aria-hidden="true">↓</span></a>
+              <a href="{{asset_prefix}}assets/tour.{{other}}.vtt" download="vfox-mongo-{{other}}.vtt"
+                 lang="{{language_lang}}" hreflang="{{language_lang}}">{{other_label}} VTT <span aria-hidden="true">↓</span></a>
+            </div>
+          </figcaption>
         </figure>
         <div class="chapters" hidden><h3>{{chapters}}</h3><ol>{{chapters_html}}</ol></div>
       </div>
