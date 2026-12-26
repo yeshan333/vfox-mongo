@@ -9,6 +9,40 @@ import tempfile
 SITE = Path(__file__).resolve().parents[1] / "_site"
 PROBE = """
 <script>
+function checkFallback() {
+  const player = document.querySelector(".player");
+  const sources = player.querySelectorAll("source");
+  const chapters = player.querySelector(".chapters");
+  const transcript = document.querySelector(".transcript");
+  const notice = player.querySelector(".media-error");
+  const links = [...document.querySelectorAll("a[data-seek]")];
+  const steps = links.map(link => link.dataset.seek);
+
+  if (sources.length !== 2 || links.length !== 4 || chapters.hidden || !notice.hidden || transcript.open)
+    throw Error("missing initial video controls");
+  // A browser that skips MP4 can signal its failure more than once.
+  sources[0].dispatchEvent(new Event("error"));
+  sources[0].dispatchEvent(new Event("error"));
+  if (chapters.hidden || player.querySelector(".play").hidden || !notice.hidden || transcript.open)
+    throw Error("did not allow fallback to WebM");
+  sources[1].dispatchEvent(new Event("error"));
+  if (!chapters.hidden || !player.querySelector(".screen").hidden || notice.hidden || !notice.textContent.trim())
+    throw Error("unavailable player still active");
+  if (!transcript.open || transcript.querySelectorAll("li").length !== 6 ||
+      player.querySelectorAll("a[download]").length !== 4)
+    throw Error("missing transcript or downloads");
+  for (const [i, link] of links.entries()) {
+    const target = document.querySelector(link.hash);
+    if (link.hasAttribute("data-seek") || !transcript.contains(target) ||
+        target.querySelector("time").dateTime !== "PT" + steps[i] + "S" ||
+        link.textContent !== player.dataset.read)
+      throw Error("incorrect transcript link");
+    transcript.open = false;
+    link.click();
+    if (!transcript.open) throw Error("collapsed transcript was not reopened");
+  }
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   const button = document.querySelector(".copy");
   const code = button.closest(".command-block").querySelector("code");
@@ -41,7 +75,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     await pending;
     if (button.textContent !== labels.copy || status.textContent !== labels.copy_error)
       throw Error("late completion replaced a newer result");
-    document.title = "copy checks passed";
+    checkFallback();
+    document.title = "browser checks passed";
   } catch (error) {
     document.title = error.message;
   }
@@ -61,11 +96,11 @@ def check():
             dom = subprocess.check_output(
                 [chrome, "--headless", "--disable-background-networking", "--no-first-run",
                  f"--user-data-dir={tmp}/profile", "--dump-dom", page.as_uri()],
-                text=True, timeout=40,
+                encoding="utf-8", timeout=40,
             )
             title = dom.partition("<title>")[2].partition("</title>")[0]
-            if title != "copy checks passed":
-                raise RuntimeError(f"{route}: copy checks failed ({title})")
+            if title != "browser checks passed":
+                raise RuntimeError(f"{route}: browser checks failed ({title})")
             print(f"{route}: {title}")
 
 

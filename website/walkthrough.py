@@ -75,7 +75,7 @@ def render_tour(tour, messages, track):
                 f'<samp><span>{escape(messages["result"])}</span>{output}</samp></div>'
             )
         transcript.append(
-            f'<li><h3><time datetime="PT{at}S">{time}</time> {title}</h3><p>{cue}</p>{terminal}</li>'
+            f'<li id="step-{at}"><h3><time datetime="PT{at}S">{time}</time> {title}</h3><p>{cue}</p>{terminal}</li>'
         )
         if key in {"server", "shell", "offline"}:
             samples.append(

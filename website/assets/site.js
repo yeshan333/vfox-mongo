@@ -123,7 +123,30 @@ video.addEventListener("loadedmetadata", () => {
 }, { once: true });
 video.addEventListener("timeupdate", () => highlight(video.currentTime));
 
-if (video.canPlayType("video/mp4") || video.canPlayType("video/webm")) {
+const transcript = document.querySelector(".transcript");
+function showTranscript() {
+  const player = document.querySelector(".player");
+  player.querySelector(".screen").hidden = true;
+  // A cached page may still have the previous markup.
+  const notice = player.querySelector(".media-error");
+  if (notice) notice.hidden = false;
+  play.hidden = true;
+  chapters.hidden = true;
+  transcript.open = true;
+  for (const link of document.querySelectorAll("a[data-seek]")) {
+    const step = document.getElementById("step-" + link.dataset.seek);
+    link.href = "#" + (step || transcript).id;
+    link.textContent = player.dataset.read || transcript.querySelector("summary").textContent;
+    link.removeAttribute("data-seek");
+    link.addEventListener("click", () => { transcript.open = true; });
+  }
+}
+
+const sources = [...video.querySelectorAll("source")];
+if (sources.some(source => video.canPlayType(source.type))) {
+  // A failed MP4 can still fall through to WebM. Source errors do not bubble.
+  sources.at(-1).addEventListener("error", showTranscript, { once: true });
+  video.addEventListener("error", showTranscript, { once: true });
   video.controls = false;
   chapters.hidden = false;
   play.hidden = false;
@@ -136,7 +159,7 @@ if (video.canPlayType("video/mp4") || video.canPlayType("video/webm")) {
   });
   for (const control of document.querySelectorAll("[data-seek]")) {
     control.addEventListener("click", event => {
-      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      if (!control.hasAttribute("data-seek") || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
       openVideo(Number(control.dataset.seek));
       if (control.tagName === "A") video.focus({ preventScroll: true });
@@ -147,7 +170,7 @@ if (video.canPlayType("video/mp4") || video.canPlayType("video/webm")) {
       }
     });
   }
-}
+} else showTranscript();
 
 // Carry only the visitor's selections. An ordinary visit never preloads a movie.
 const language = document.querySelector(".language");
