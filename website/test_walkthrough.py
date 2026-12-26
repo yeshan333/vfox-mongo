@@ -1,4 +1,4 @@
-"""Keep the checked-in walkthrough, both captions and shell examples in sync."""
+"""Keep the rendered walkthrough, both captions and shell examples in sync."""
 
 import html
 import json
@@ -25,6 +25,16 @@ class WalkthroughTests(unittest.TestCase):
         for step in self.tour["steps"]:
             self.messages["chapter_" + step["id"]] = step["title"]
             self.messages["cue_" + step["id"]] = f"See <{step['id']}> & try."
+
+    def test_clean_checkout_explains_how_to_generate_missing_media(self):
+        shutil.copy(ROOT / "tour.json", self.scratch)
+        assets = self.scratch / "assets"
+        assets.mkdir()
+        for name in ("tour.webp", "tour.mp4", "tour.webm"):
+            with self.subTest(name=name):
+                with self.assertRaisesRegex(ValueError, f"Missing {name}.*npm ci.*render-tour"):
+                    load_tour(self.scratch)
+                shutil.copy(ROOT / "assets" / name, assets)
 
     def test_downloads_require_current_timeline_and_poster(self):
         shutil.copy(ROOT / "tour.json", self.scratch)

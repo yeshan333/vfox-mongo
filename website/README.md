@@ -6,9 +6,11 @@ The 46-second silent animation follows a clean Bash session on macOS arm64 with 
 
 ## Local preview
 
-Build from the repository root using Python 3.10+ and its standard library. Serve the result with a server that supports HTTP byte ranges so you can test seeking.
+Run these commands from the repository root. Use Python 3.10+, Node.js 24 with npm, FFmpeg with libx264, libvpx-vp9 and `cues_to_front` support, and DejaVu Sans Mono (Menlo on macOS). On Ubuntu 24.04, install `ffmpeg` and `fonts-dejavu-core`. The local preview server supports byte ranges for seeking.
 
 ```sh
+npm ci --prefix website --ignore-scripts --no-audit --no-fund
+node website/render-tour.js
 python3 -m unittest discover -s website
 python3 website/build.py
 npx --yes http-server@14.1.1 _site -a 127.0.0.1 -p 8080 -c-1
@@ -22,16 +24,7 @@ Open [Chinese](http://127.0.0.1:8080/#tour) and [English](http://127.0.0.1:8080/
 
 - Edit both message files in `locales/`. Each step has a `chapter_<id>` title and a `cue_<id>` caption. The build generates the two WebVTT tracks, navigation and transcripts together. Translation edits only need a site rebuild.
 - For a new example, rerun the commands in a fresh project with an isolated vfox home. Update `tour.json` with the commands, actual output excerpts and chapter start times in whole seconds. The server, shell and offline steps also supply the interactive examples.
-- If the timeline or drawing code changes, regenerate the poster and both videos. This authoring step alone uses Node.js 22+, FFmpeg with libx264 and libvpx-vp9, and the canvas package.
-
-```sh
-npm install --prefix .tour-tools --no-save --no-package-lock @napi-rs/canvas@0.1.80
-NODE_PATH="$PWD/.tour-tools/node_modules" node website/render-tour.js
-python3 -m unittest discover -s website
-python3 website/build.py
-```
-
-Commit the MP4, WebM and WebP files in `website/assets/` together. The videos carry SHA-256 digests of the timeline and poster. A mismatch fails the build. Keep VP9 WebM for browsers without H.264 support.
+Commit the sources and any npm dependency changes, including the lockfile. Pages renders `tour.mp4`, `tour.webm` and `tour.webp` under `website/assets/` before the tests. Git ignores these files. Rerun `node website/render-tour.js` after changing the timeline or artwork. Once the media exists, caption-only edits need just the Python build. The videos carry SHA-256 digests of the timeline and poster. A mismatch fails the build. Keep VP9 WebM for browsers without H.264 support.
 
 ## Design and interaction
 
