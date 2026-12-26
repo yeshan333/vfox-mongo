@@ -53,6 +53,18 @@ class PublishedTourTests(unittest.TestCase):
                 tracks = page.tags("track")
                 self.assertEqual({t["srclang"] for t in tracks}, {"en", "zh-CN"})
                 self.assertEqual([t["srclang"] for t in tracks if "default" in t], [lang])
+                downloads = [a for a in page.tags("a") if "download" in a]
+                self.assertEqual(
+                    [a["href"] for a in downloads],
+                    [item["src"] for item in page.tags("source") + tracks],
+                )
+                self.assertEqual(
+                    [a["download"] for a in downloads],
+                    ["vfox-mongo.mp4", "vfox-mongo.webm"] + [f"vfox-mongo-{t['srclang'][:2]}.vtt" for t in tracks],
+                )
+                for link, track in zip(downloads[2:], tracks, strict=True):
+                    self.assertEqual(link["lang"], track["srclang"])
+                    self.assertEqual(link["hreflang"], track["srclang"])
                 for item in page.tags("source") + tracks:
                     media = (path.parent / item["src"]).resolve()
                     self.assertEqual(media.parent, (self.site / "assets").resolve())

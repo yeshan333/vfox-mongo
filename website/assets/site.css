@@ -260,7 +260,9 @@ video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-
   transition: transform .2s var(--ease), background .2s;
 }
 .play:hover { transform: scale(1.08); background: var(--mint); }
-figcaption { display: flex; align-items: center; flex-wrap: wrap; gap: 0 12px; justify-content: space-between; font-size: .83rem; padding-top: 10px; }
+figcaption { display: flex; align-items: center; flex-wrap: wrap; gap: 0 18px; font-size: .83rem; padding-top: 10px; }
+figcaption > span { flex-basis: 100%; }
+.track-files { display: flex; flex-wrap: wrap; gap: inherit; }
 figcaption a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--mint); }
 .chapters h3 { font-size: 1rem; margin: 0 0 10px; }
 .chapters button {
