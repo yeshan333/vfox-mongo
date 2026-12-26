@@ -69,4 +69,8 @@ You can browse the maintained version lists under the [`assets/` directory](http
 
 [中文](https://shansan.top/vfox-mongo/) · [English](https://shansan.top/vfox-mongo/en/)
 
+[观看 46 秒演示](https://shansan.top/vfox-mongo/#tour) · [Watch the 46-second walkthrough](https://shansan.top/vfox-mongo/en/#tour)
+
+Follow a macOS install of MongoDB 8.0.6 with mongosh 2.8.3. The examples check both versions and run a BSON expression without starting a database.
+
 The bilingual site is maintained under `website/`. See [website/README.md](website/README.md) for local build and deployment instructions.
