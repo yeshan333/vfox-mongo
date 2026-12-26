@@ -11,6 +11,16 @@ PROBE = """
 <script>
 function checkFallback() {
   const player = document.querySelector(".player");
+  const video = player.querySelector("video");
+  const music = document.querySelector(".music");
+  if (music.hidden || music.getAttribute("aria-pressed") !== "false" || !video.muted)
+    throw Error("music must start muted");
+  music.click();
+  if (music.getAttribute("aria-pressed") !== "true" || video.muted || !video.paused)
+    throw Error("enabling music should only change the sound");
+  music.click();
+  if (music.getAttribute("aria-pressed") !== "false" || !video.muted || !video.paused)
+    throw Error("music did not turn off");
   const sources = player.querySelectorAll("source");
   const chapters = player.querySelector(".chapters");
   const transcript = document.querySelector(".transcript");
@@ -26,7 +36,7 @@ function checkFallback() {
   if (chapters.hidden || player.querySelector(".play").hidden || !notice.hidden || transcript.open)
     throw Error("did not allow fallback to WebM");
   sources[1].dispatchEvent(new Event("error"));
-  if (!chapters.hidden || !player.querySelector(".screen").hidden || notice.hidden || !notice.textContent.trim())
+  if (!music.hidden || !chapters.hidden || !player.querySelector(".screen").hidden || notice.hidden || !notice.textContent.trim())
     throw Error("unavailable player still active");
   if (!transcript.open || transcript.querySelectorAll("li").length !== 6 ||
       player.querySelectorAll("a[download]").length !== 4)

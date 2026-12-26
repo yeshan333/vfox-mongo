@@ -20,6 +20,7 @@ def load_tour(root):
     source = (root / "tour.json").read_bytes()
     poster = rendered_asset(root, "tour.webp").read_bytes()
     marker = f"tour.json:{sha256(source).hexdigest()} poster:{sha256(poster).hexdigest()}".encode()
+    marker += b" music.js:" + sha256((root / "music.js").read_bytes()).hexdigest().encode("ascii")
     for name in ("tour.mp4", "tour.webm"):
         if marker not in rendered_asset(root, name).read_bytes():
             raise ValueError(f"{name} is out of sync. Run node website/render-tour.js")

@@ -407,3 +407,16 @@ footer { display: flex; align-items: center; padding-block: 42px; font-size: .9r
   .files button, .command-block, .primary, .play { border: 1px solid ButtonText; }
   [aria-selected="true"], [aria-current] { outline: 3px solid Highlight; }
 }
+
+.music {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 44px;
+  border: 0; padding: 0 4px; background: none; color: var(--mint);
+  font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer;
+}
+.music svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.music span {
+  min-width: 2.6em; padding: 1px 5px; border: 1px solid currentColor; border-radius: 99px;
+  text-align: center; font-size: 12px; line-height: 1.4;
+}
+.music[aria-pressed="true"] span { background: var(--mint); color: var(--ink); border-color: var(--mint); }
+.music:hover { text-decoration: underline; text-underline-offset: 3px; }

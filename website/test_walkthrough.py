@@ -28,6 +28,7 @@ class WalkthroughTests(unittest.TestCase):
 
     def test_clean_checkout_explains_how_to_generate_missing_media(self):
         shutil.copy(ROOT / "tour.json", self.scratch)
+        shutil.copy(ROOT / "music.js", self.scratch)
         assets = self.scratch / "assets"
         assets.mkdir()
         for name in ("tour.webp", "tour.mp4", "tour.webm"):
@@ -36,11 +37,15 @@ class WalkthroughTests(unittest.TestCase):
                     load_tour(self.scratch)
                 shutil.copy(ROOT / "assets" / name, assets)
 
-    def test_downloads_require_current_timeline_and_poster(self):
+    def test_downloads_require_current_timeline_poster_and_music(self):
         shutil.copy(ROOT / "tour.json", self.scratch)
+        shutil.copy(ROOT / "music.js", self.scratch)
         files = self.scratch / "assets"
         shutil.copytree(ROOT / "assets", files)
-        for path in (files / "tour.webp", files / "tour.mp4", files / "tour.webm", self.scratch / "tour.json"):
+        for path in (
+            files / "tour.webp", files / "tour.mp4", files / "tour.webm",
+            self.scratch / "tour.json", self.scratch / "music.js",
+        ):
             with self.subTest(asset=path.name):
                 original = path.read_bytes()
                 path.write_bytes(b"{}" if path.suffix == ".json" else b"stale")
