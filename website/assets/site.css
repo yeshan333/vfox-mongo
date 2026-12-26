@@ -139,7 +139,7 @@ h1 em { color: var(--pine); }
 .files [data-tab="offline"] {
   --angle: 6deg;
   background: radial-gradient(ellipse at 84% 5%, #f2b378, transparent 44%),
-              repeating-radial-gradient(circle at 115% 130%, #ffdcb04a 0 1px, transparent 2px 7px),
+              repeating-radial-gradient(circle at 115% 130%, #ffdcb025 0 1px, transparent 2px 7px),
               linear-gradient(135deg,#653424,#a74e31);
 }
 .files [data-tab] svg { width: 28px; height: 28px; }
@@ -149,7 +149,19 @@ h1 em { color: var(--pine); }
   box-shadow: inset 0 1px var(--file-edge), 0 14px 30px -8px #052d3275;
 }
 .files [aria-selected="true"]:is(:hover,:focus-visible) { transform: translateY(-22px); }
-.files [aria-selected="true"]::before { content: "✓"; position: absolute; top: 16px; right: 14px; font: 650 1rem sans-serif; }
+.files [aria-selected="true"]::before {
+  content: "✓";
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #102820b8;
+  font: 650 1rem/1 sans-serif;
+}
 .pocket {
   position: relative;
   margin: -53px -2% 0;
