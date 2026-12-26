@@ -24,6 +24,8 @@
   "tour_title": "安装与 BSON 演示",
   "tour_label": "使用视频",
   "tour_description": "用 macOS 上的 Bash 和 vfox 1.1.1 跟着操作。终端输出有删节，整个过程无需启动数据库。",
+  "media_error": "视频暂时无法播放。下方已展开完整的文字稿、命令和输出。",
+  "read_transcript": "阅读文字稿",
   "video_play": "播放使用视频",
   "video_name": "安装 MongoDB 和 mongosh 并离线验证 shell",
   "video_download": "下载 MP4",

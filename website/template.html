@@ -70,8 +70,9 @@
         <div><p class="eyebrow">{{tour_label}} · {{duration}}</p><h2 id="tour-heading">{{tour_title}}</h2></div>
         <p>{{tour_description}}</p>
       </div>
-      <div class="player">
+      <div class="player" data-read="{{read_transcript}}">
         <figure>
+          <p class="media-error" role="status" hidden>{{media_error}}</p>
           <div class="screen">
             <video controls playsinline preload="none" width="1280" height="720" aria-label="{{video_name}}" data-duration="{{seconds}}" poster="{{asset_prefix}}assets/tour.webp">
               <source src="{{asset_prefix}}assets/tour.mp4" type="video/mp4">
