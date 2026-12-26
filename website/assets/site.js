@@ -156,6 +156,7 @@ if (sources.some(source => video.canPlayType(source.type))) {
   play.addEventListener("click", () => {
     openVideo(0);
     video.focus({ preventScroll: true });
+    video.scrollIntoView({ block: "nearest" });
   });
   for (const control of document.querySelectorAll("[data-seek]")) {
     control.addEventListener("click", event => {

@@ -34,5 +34,6 @@ Before publishing, check the following on desktop and a narrow phone.
 
 - Select documents and version managers with a pointer, the arrow keys, Home and End. Copy only the command, including any line continuations.
 - Play each chapter, switch caption tracks and change the page language. The new language opens paused at the same time with the same selections.
+- At 568 × 320 and 844 × 390, open each language at `#tour`. Tap Play, then jump to 00:23 to check the server binary. After each tap, check that the full picture, captions and seek bar fit without scrolling by hand.
 - Verify visible focus and reduced motion. Without site JavaScript, the native player, download, transcript, command sets, FAQ and language link remain available.
 - Check version pins on the deployed site with JavaScript disabled. Cloudflare can treat `mongo@8.0.6` as an email address. Keep its [documented markers](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/#prevent-cloudflare-from-obfuscating-email) around commands and results that contain a pin.
