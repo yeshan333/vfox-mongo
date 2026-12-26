@@ -45,21 +45,34 @@ function setUpTabs(group) {
 
 for (const group of document.querySelectorAll("[data-switcher]")) setUpTabs(group);
 
+let latestCopy = 0;
 for (const button of document.querySelectorAll(".copy")) {
+  const code = button.closest(".command-block").querySelector("code");
   let reset;
   button.addEventListener("click", async () => {
-    const code = button.closest(".command-block").querySelector("code");
+    const request = ++latestCopy;
     clearTimeout(reset);
     clearTimeout(statusTimer);
+    button.textContent = labels.copy;
+    statusLine.textContent = "";
+
+    let copied;
     try {
       await navigator.clipboard.writeText(code.textContent);
+      copied = true;
+    } catch {
+      copied = false;
+    }
+    // A permission prompt may finish after another command was clicked.
+    if (request !== latestCopy) return;
+    if (copied) {
       button.textContent = labels.copied;
       statusLine.textContent = labels.copied;
-    } catch {
+      reset = setTimeout(() => { button.textContent = labels.copy; }, 2000);
+    } else {
       window.getSelection()?.selectAllChildren(code);
       statusLine.textContent = labels.copy_error;
     }
-    reset = setTimeout(() => { button.textContent = labels.copy; }, 2000);
     statusTimer = setTimeout(() => { statusLine.textContent = ""; }, 3500);
   });
 }

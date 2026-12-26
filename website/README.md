@@ -14,6 +14,8 @@ python3 website/build.py
 npx --yes http-server@14.1.1 _site -a 127.0.0.1 -p 8080 -c-1
 ```
 
+Run `python3 website/check_copy.py` after building to exercise clipboard feedback in headless Chrome. Set `CHROME_BIN` to the browser executable if it is not available as `google-chrome`. The check uses a temporary copy of both routes and leaves the system clipboard untouched.
+
 Open [Chinese](http://127.0.0.1:8080/#tour) and [English](http://127.0.0.1:8080/en/#tour). Both routes come from `template.html`. The build reads product links and shared install commands from `site.json`, and the plugin and minimum vfox versions from `metadata.lua`. Use `--base-url` for another deployment URL. Pages tests pull requests, deploys main and refreshes the site from main after successful plugin publication.
 
 ## Editing the walkthrough
