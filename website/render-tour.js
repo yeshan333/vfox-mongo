@@ -160,7 +160,9 @@ async function main() {
     "-video_size", "1280x720", "-framerate", String(fps), "-i", "-",
     ...options, "-c:v", "libx264", "-crf", "19", "-movflags", "+faststart", partial("mp4"),
     ...options, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "31", "-row-mt", "1",
-    "-threads", "4", "-cpu-used", "3", partial("webm")
+    "-threads", "4", "-cpu-used", "3",
+    // Let browsers seek to a chapter before the full WebM has downloaded.
+    "-cues_to_front", "1", partial("webm")
   ], { stdio: ["pipe", "inherit", "inherit"] });
   const done = once(ffmpeg, "close");
   try {
