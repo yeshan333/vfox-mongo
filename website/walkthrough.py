@@ -6,12 +6,22 @@ import json
 import re
 
 
+def rendered_asset(root, name):
+    path = root / "assets" / name
+    if not path.is_file() or not path.stat().st_size:
+        raise ValueError(
+            f"Missing {name}. Run npm ci --prefix website --ignore-scripts "
+            "and then node website/render-tour.js from the repository root."
+        )
+    return path
+
+
 def load_tour(root):
     source = (root / "tour.json").read_bytes()
-    poster = (root / "assets/tour.webp").read_bytes()
+    poster = rendered_asset(root, "tour.webp").read_bytes()
     marker = f"tour.json:{sha256(source).hexdigest()} poster:{sha256(poster).hexdigest()}".encode()
     for name in ("tour.mp4", "tour.webm"):
-        if marker not in (root / "assets" / name).read_bytes():
+        if marker not in rendered_asset(root, name).read_bytes():
             raise ValueError(f"{name} is out of sync. Run node website/render-tour.js")
     return json.loads(source)
 

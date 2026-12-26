@@ -1,6 +1,6 @@
 "use strict";
 
-// Authoring only. Pages builds the two language routes from checked-in media.
+// The Pages build renders both videos and the artwork before generating localized HTML.
 const { createCanvas, Image } = require("@napi-rs/canvas");
 const { spawn } = require("node:child_process");
 const { createHash } = require("node:crypto");
@@ -154,13 +154,20 @@ async function main() {
   const partial = ext => join(__dirname, "tour.partial." + ext);
   const digest = data => createHash("sha256").update(data).digest("hex");
   const tag = "comment=tour.json:" + digest(timeline) + " poster:" + digest(poster);
-  const options = ["-pix_fmt", "yuv420p", "-g", String(fps * 2), "-metadata", tag];
+  // Give every chapter a keyframe. A short first group helps the player start
+  // while the rest of the video is still downloading.
+  const keyframes = [0, 1, ...steps.slice(1).map(step => step.at)];
+  const options = [
+    "-fflags", "+bitexact", "-pix_fmt", "yuv420p", "-g", String(5 * fps),
+    "-force_key_frames", keyframes.join(","), "-metadata", tag
+  ];
   const ffmpeg = spawn("ffmpeg", [
     "-y", "-loglevel", "error", "-f", "rawvideo", "-pixel_format", "rgba",
     "-video_size", "1280x720", "-framerate", String(fps), "-i", "-",
-    ...options, "-c:v", "libx264", "-crf", "19", "-movflags", "+faststart", partial("mp4"),
+    ...options, "-c:v", "libx264", "-threads", "4",
+    "-preset", "slow", "-crf", "19", "-movflags", "+faststart", partial("mp4"),
     ...options, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "31", "-row-mt", "1",
-    "-threads", "4", "-cpu-used", "3",
+    "-threads", "4", "-cpu-used", "2",
     // Let browsers seek to a chapter before the full WebM has downloaded.
     "-cues_to_front", "1", partial("webm")
   ], { stdio: ["pipe", "inherit", "inherit"] });
