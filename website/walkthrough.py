@@ -42,8 +42,14 @@ def chapters(tour, messages):
         raise ValueError("The three command samples need matching chapters")
 
 
+def shell_html(command):
+    # Keep -- and --flags together on narrow screens. Allow breaks in long calls.
+    escaped = escape(command).replace("(", "(<wbr>")
+    return re.sub(r"(?<!\S)--[\w-]*", r"<span>\g<0></span>", escaped)
+
+
 def render_tour(tour, messages, track):
-    """Return escaped HTML fragments. Only this function can insert markup into the page."""
+    """Return HTML for the three views of the same escaped terminal content."""
     cues = ["WEBVTT\n"]
     menu, transcript, samples = [], [], []
     copy = f'<button class="copy" type="button">{escape(messages["copy"])}</button>'
@@ -59,7 +65,7 @@ def render_tour(tour, messages, track):
         if step["command"]:
             terminal = (
                 f'<div class="command-block"><div class="command-title"><span>Bash</span>{copy}</div>'
-                f'<pre><code>{escape(step["command"])}</code></pre>'
+                f'<pre><code>{shell_html(step["command"])}</code></pre>'
                 f'<samp><span>{escape(messages["result"])}</span>{escape(step["output"])}</samp></div>'
             )
         transcript.append(

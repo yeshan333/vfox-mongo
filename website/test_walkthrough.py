@@ -2,6 +2,7 @@
 
 import html
 import json
+import re
 from pathlib import Path
 import shutil
 import tempfile
@@ -42,12 +43,15 @@ class WalkthroughTests(unittest.TestCase):
         vtt = self.track.read_text()
         self.assertIn("See &lt;intro&gt; &amp; try.", vtt)
         self.assertIn("See &lt;intro&gt; &amp; try.", rendered["transcript_html"])
+        transcript = re.sub(r"</?span>|<wbr>", "", rendered["transcript_html"])
+        samples = re.sub(r"</?span>|<wbr>", "", rendered["samples_html"])
+        self.assertIn("<span>--</span> mongod <span>--version</span>", rendered["transcript_html"])
         for step in self.tour["steps"][1:]:
-            self.assertIn(html.escape(step["command"]), rendered["transcript_html"])
+            self.assertIn(html.escape(step["command"]), transcript)
             self.assertIn(html.escape(step["output"]), rendered["transcript_html"])
         for step in self.tour["steps"]:
             if step["id"] in ("server", "shell", "offline"):
-                self.assertIn(html.escape(step["command"]), rendered["samples_html"])
+                self.assertIn(html.escape(step["command"]), samples)
                 self.assertIn(html.escape(step["output"]), rendered["samples_html"])
 
     def test_invalid_times_do_not_produce_a_partial_track(self):

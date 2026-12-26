@@ -7,12 +7,15 @@ import re
 import shutil
 from urllib.parse import urlsplit, urlunsplit
 
+from walkthrough import clock, load_tour, render_tour, shell_html
+
 ROOT = Path(__file__).resolve().parent
 TOKEN = re.compile(r"\{\{([a-z0-9_]+)\}\}")
 
 
 def build(destination, base_url=None):
     config = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
+    tour = load_tour(ROOT)
     default_url = config.pop("site_url")
     base_url = (base_url or default_url).rstrip("/")
     parts = urlsplit(base_url)
@@ -31,16 +34,22 @@ def build(destination, base_url=None):
         messages = json.loads((ROOT / "locales" / f"{locale}.json").read_text(encoding="utf-8"))
         locale_keys.append(set(messages))
         messages = {key: value.format(min_version=minimum) for key, value in messages.items()}
+        fragments = render_tour(tour, messages, destination / "assets" / f"tour.{locale}.vtt")
         copy_data = json.dumps({key: messages[key] for key in ("copy", "copied", "copy_error")}, ensure_ascii=False)
-        messages.pop("copied")
-        messages.pop("copy_error")
+        for key in ("copied", "copy_error", "result", "sample_more"):
+            messages.pop(key)
         messages.update(config, lang=lang, version=version, copy_data=copy_data,
                         asset_prefix="../" if route else "", language_href="../" if route else "en/",
                         language_lang="zh-CN" if route else "en", canonical=base_url + "/" + route,
-                        site_url=base_url)
-        if set(messages) != keys:
-            raise ValueError(f"{locale}: missing {keys - set(messages)}, unused {set(messages) - keys}")
-        rendered = TOKEN.sub(lambda m: html.escape(messages[m[1]], quote=True), template)
+                        site_url=base_url, duration=clock(tour["duration"]), seconds=str(tour["duration"]),
+                        locale=locale, other="zh" if route else "en",
+                        track_label="English" if route else "简体中文", other_label="简体中文" if route else "English")
+        values = {key: html.escape(value) for key, value in messages.items()}
+        values.update({key: shell_html(value) for key, value in config.items() if key.endswith("_code")})
+        values.update(fragments)
+        if set(values) != keys:
+            raise ValueError(f"{locale}: missing {keys - set(values)}, unused {set(values) - keys}")
+        rendered = TOKEN.sub(lambda m: values[m[1]], template)
         output = destination / route
         output.mkdir(parents=True, exist_ok=True)
         (output / "index.html").write_text(rendered, encoding="utf-8")
