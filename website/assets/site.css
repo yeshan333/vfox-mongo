@@ -246,11 +246,11 @@ figure, .player > *, .section > *, .transcript li { min-width: 0; }
 .screen { position: relative; border-radius: 16px; background: #00252b; box-shadow: 0 0 0 1px #9edfb857, 0 18px 30px -12px #02191290; }
 video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: inherit; color: inherit; }
 /* On narrow players, native controls push captions over the last terminal rows.
-   Keep the 16:9 image at the top and give the controls space below it. */
+   Check the enhanced chapter list too, since the static poster has controls. */
 .screen { container-type: inline-size; }
-@container (max-width: 800px) {
-  .screen video[controls]:not(:fullscreen) {
-    --control-space: clamp(0px, 120px - 15cqw, 80px);
+@container (max-width: 900px) {
+  .player:has(.chapters:not([hidden])) .screen video[controls]:not(:fullscreen) {
+    --control-space: clamp(0px, 135px - 15cqw, 80px);
     height: calc(56.25cqw + var(--control-space));
     object-fit: contain;
     object-position: center top;
