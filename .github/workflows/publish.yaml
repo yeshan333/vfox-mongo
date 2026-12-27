@@ -21,15 +21,22 @@ jobs:
       - name: Extract version from tag
         if: github.event_name == 'push'
         run: |
-          VERSION=$(echo ${{ github.ref }} | cut -d'/' -f3 | cut -c2-)
-          echo "VERSION=$VERSION" >> $GITHUB_ENV
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "Invalid release tag"
+            exit 1
+          fi
+          printf 'VERSION=%s\n' "${BASH_REMATCH[1]}" >> "$GITHUB_ENV"
 
       - name: Extract version from PR title
         if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
-          PR_TITLE="${{ github.event.pull_request.title }}"
-          VERSION=$(echo "$PR_TITLE" | grep -oP 'Release v\K[0-9]+\.[0-9]+\.[0-9]+')
-          echo "VERSION=$VERSION" >> $GITHUB_ENV
+          if [[ ! "$PR_TITLE" =~ ^Release\ v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "Invalid release PR title"
+            exit 1
+          fi
+          printf 'VERSION=%s\n' "${BASH_REMATCH[1]}" >> "$GITHUB_ENV"
 
       - name: Validate version
         run: |
