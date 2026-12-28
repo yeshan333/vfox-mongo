@@ -20,6 +20,10 @@ MONGOSH_VERSION=2.8.3 vfox install mongo@8.0.6
 
 Both `mongod` and `mongosh` versions are maintained in this repo by scheduled GitHub Actions that scrape upstream metadata weekly and commit version lists under `assets/`. At install time the plugin resolves versions via the [jsdelivr CDN](https://fastly.jsdelivr.net/gh/yeshan333/vfox-mongo@main/assets/) — no live calls to GitHub API or MongoDB CDN are needed for version lookup, which avoids rate-limit failures in CI and keeps installs fast.
 
+When `vfox.cache` is available, the plugin caches each list for one hour. Other runtimes, including mise, fetch the lists directly. After selecting the server archive, the plugin reads its `.sha256` file from MongoDB and passes the digest to the runtime. Installation stops if the checksum is unavailable, malformed or names a different archive.
+
+The server checksum does not cover the optional `mongosh` download. The plugin uses the runtime's downloader and extractor when available, falling back to `curl` and `tar` on older runtimes. If the shell installation fails, the plugin prints a warning and keeps the server installed.
+
 <div align="center">
 
 ![Version resolution flow](docs/version-flow.svg)
@@ -64,6 +68,21 @@ mongod --help
 
 You can browse the maintained version lists under the [`assets/` directory](https://github.com/yeshan333/vfox-mongo/tree/main/assets) or via jsdelivr ([mongo](https://fastly.jsdelivr.net/gh/yeshan333/vfox-mongo@main/assets/) · [mongosh](https://fastly.jsdelivr.net/gh/yeshan333/vfox-mongo@main/assets/mongosh_versions.txt)).
 
+
+## Development and releases
+
+Run the offline checks from the repository root with Lua 5.4, vfox 1.1.1 and StyLua 2.5.2:
+
+```shell
+lua tests/test_mongo_utils.lua
+lua tests/test_mongosh_utils.lua
+vfox plugin test .
+stylua --check .
+```
+
+CI also installs the checked-out plugin with vfox on Linux, macOS and Windows and with mise on Linux. To try the local checkout in mise, run `mise plugins link mongo "$PWD"` before installing a version.
+
+Pull requests run the [shared plugin checks](https://github.com/version-fox/plugin-manifest-action) and never publish a release. To release from `main`, select **Actions → Plugin → Run workflow** and enter a stable version without `v`. The workflow updates `metadata.lua`, tags the commit and publishes the plugin and manifest. Alternatively, push a `vX.Y.Z` tag when `metadata.lua` already declares the matching version.
 
 ## Documentation website
 

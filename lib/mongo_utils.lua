@@ -1,4 +1,4 @@
-local http = require("http")
+local versions = require("versions")
 
 local mongo_utils = {}
 
@@ -12,22 +12,13 @@ end
 
 -- Fetch all raw platform-specific version strings for the current OS.
 function mongo_utils.get_all_versions_raw()
-    local fetch_url = "https://fastly.jsdelivr.net/gh/yeshan333/vfox-mongo@main/assets/" .. RUNTIME.osType .. "_versions.txt"
-    local resp, err = http.get({
-        url = fetch_url
-    })
-    if err ~= nil then
-        error("Failed to fetch version list: " .. tostring(err))
-    end
-    local versions = {}
-    for version in string.gmatch(resp.body, '([^\n]+)') do
-        table.insert(versions, version)
-    end
-    return versions
+    local list, err = versions(RUNTIME.osType)
+    assert(list, err)
+    return list
 end
 
 -- Return deduplicated, human-readable version numbers for `vfox search`.
-function mongo_utils.get_mongo_release_verions()
+function mongo_utils.get_mongo_release_versions()
     local all_versions = mongo_utils.get_all_versions_raw()
     local seen = {}
     local result = {}
@@ -64,14 +55,14 @@ function mongo_utils.detect_linux_target()
     local content = f:read("*all")
     f:close()
 
-    local id = string.match(content, '\nID=([^\n]+)') or string.match(content, '^ID=([^\n]+)')
+    local id = string.match(content, "\nID=([^\n]+)") or string.match(content, "^ID=([^\n]+)")
     if id then
-        id = string.lower(string.gsub(id, '"', ''))
+        id = string.lower(string.gsub(id, '"', ""))
     end
 
     local version_id = string.match(content, 'VERSION_ID="?([^"\n]+)"?')
     if version_id then
-        version_id = string.gsub(version_id, '"', '')
+        version_id = string.gsub(version_id, '"', "")
     end
 
     if id == nil then
@@ -127,7 +118,6 @@ function mongo_utils.find_matching_version(version_number, all_versions)
                 return v
             end
         end
-
     elseif RUNTIME.osType == "windows" then
         -- Community: windows-x86_64-{version}
         local target = "windows-x86_64-" .. version_number
@@ -136,7 +126,6 @@ function mongo_utils.find_matching_version(version_number, all_versions)
                 return v
             end
         end
-
     elseif RUNTIME.osType == "linux" then
         local linux_target = mongo_utils.detect_linux_target()
         -- Try the detected distro first (community edition)

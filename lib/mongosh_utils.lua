@@ -1,38 +1,21 @@
 local http = require("http")
-
+local versions = require("versions")
 local mongosh_utils = {}
 
 function mongosh_utils.get_versions_from_remote()
-    local url = "https://fastly.jsdelivr.net/gh/yeshan333/vfox-mongo@main/assets/mongosh_versions.txt"
-    local resp, err = http.get({ url = url })
-    if err ~= nil then
-        return nil, "Failed to fetch mongosh versions: " .. tostring(err)
-    end
-    if resp.status_code ~= 200 then
-        return nil, "jsdelivr returned status " .. resp.status_code
-    end
-    local versions = {}
-    for v in string.gmatch(resp.body, '([^\n]+)') do
-        if v ~= "" then table.insert(versions, v) end
-    end
-    if #versions == 0 then
-        return nil, "Empty mongosh version list"
-    end
-    return versions, nil
+    return versions("mongosh")
 end
 
 function mongosh_utils.get_latest_version()
-    local versions, err = mongosh_utils.get_versions_from_remote()
-    if err then return nil, err end
-    return versions[1], nil
+    local list, err = mongosh_utils.get_versions_from_remote()
+    if err then
+        return nil, err
+    end
+    return list[1]
 end
 
 function mongosh_utils.normalize_arch()
-    local arch = RUNTIME.archType
-    if arch == "amd64" then
-        return "x64"
-    end
-    return arch
+    return RUNTIME.archType == "amd64" and "x64" or RUNTIME.archType
 end
 
 function mongosh_utils.get_platform_info()
@@ -41,115 +24,81 @@ function mongosh_utils.get_platform_info()
         return "darwin", arch, "zip"
     elseif RUNTIME.osType == "windows" then
         return "win32", "x64", "zip"
-    else
-        return "linux", arch, "tgz"
     end
+    return "linux", arch, "tgz"
 end
 
 function mongosh_utils.get_download_url(version)
     local platform, arch, ext = mongosh_utils.get_platform_info()
     local filename = "mongosh-" .. version .. "-" .. platform .. "-" .. arch .. "." .. ext
-    local url = "https://github.com/mongodb-js/mongosh/releases/download/v"
-        .. version .. "/" .. filename
-    return url, filename, ext
+    return "https://github.com/mongodb-js/mongosh/releases/download/v" .. version .. "/" .. filename, filename, ext
 end
 
-function mongosh_utils.exec(cmd)
-    local ok = os.execute(cmd)
-    return ok == true or ok == 0
-end
-
-function mongosh_utils.install_to(target_bin_dir)
-    local version, err
-    local user_version = os.getenv("MONGOSH_VERSION")
-    if user_version and user_version ~= "" then
-        version = string.gsub(user_version, "^v", "")
+function mongosh_utils.install_to(bin)
+    local version = os.getenv("MONGOSH_VERSION")
+    if version and version ~= "" then
+        version = version:gsub("^v", "")
     else
-        version, err = mongosh_utils.get_latest_version()
-        if err then
-            return false, err
-        end
+        version = assert(mongosh_utils.get_latest_version())
     end
-
+    assert(version:match("^%d+%.%d+%.%d+[%w.-]*$"), "Invalid mongosh version")
     local url, filename, ext = mongosh_utils.get_download_url(version)
-    print("[mongosh] Installing mongosh " .. version .. " ...")
-    print("[mongosh] Download URL: " .. url)
-
-    if RUNTIME.osType == "windows" then
-        return mongosh_utils.install_windows(url, filename, version, target_bin_dir)
+    local directory = filename:match("^(.+)%.[^.]+$")
+    -- mise recognizes .tar.gz but not .tgz. Stage inside this SDK, not a shared temp directory.
+    local archive = bin .. "/.mongosh." .. (ext == "tgz" and "tar.gz" or ext)
+    local staging = bin .. "/.mongosh-stage"
+    local vfox, archiver = pcall(require, "vfox.archiver")
+    if not vfox then
+        local available, module = pcall(require, "archiver")
+        archiver = available and module
     end
-    return mongosh_utils.install_unix(url, filename, ext, version, target_bin_dir)
-end
+    local has_fs, fs = pcall(require, vfox and "fs" or "file")
 
-function mongosh_utils.install_unix(url, filename, ext, version, target_bin_dir)
-    local tmp_dir = os.tmpname() .. "_mongosh"
-    if not mongosh_utils.exec("mkdir -p " .. tmp_dir) then
-        return false, "Failed to create temp directory"
+    local ok, failure = pcall(function()
+        if not archiver or not http.download_file or not has_fs or not fs.move or not fs.remove then
+            -- Older runtimes lack the native downloader or filesystem operations.
+            local function quote(path)
+                if RUNTIME.osType == "windows" then
+                    return '"' .. path .. '"'
+                end
+                return "'" .. path:gsub("'", "'\\''") .. "'"
+            end
+            local cmd = "curl -fsSL -o "
+                .. quote(archive)
+                .. " "
+                .. quote(url)
+                .. " && tar -xf "
+                .. quote(archive)
+                .. " -C "
+                .. quote(bin)
+                .. " --strip-components=2 "
+                .. quote(directory .. "/bin")
+            local result = os.execute(cmd)
+            assert(result == true or result == 0, "Failed to download or extract mongosh")
+            return
+        end
+        local err = http.download_file({ url = url }, archive)
+        assert(not err, err)
+        err = archiver.decompress(archive, staging)
+        assert(not err, err)
+        -- vfox strips the archive's top directory; mise keeps it.
+        local source = (vfox and staging or staging .. "/" .. directory) .. "/bin/"
+        local exe = RUNTIME.osType == "windows" and "mongosh.exe" or "mongosh"
+        fs.move(source .. exe, bin .. "/" .. exe)
+        local suffix = ({ windows = "dll", darwin = "dylib", linux = "so" })[RUNTIME.osType]
+        local lib = "mongosh_crypt_v1." .. suffix
+        local file = io.open(source .. lib, "rb")
+        if file then
+            file:close()
+            fs.move(source .. lib, bin .. "/" .. lib)
+        end
+    end)
+    os.remove(archive)
+    if has_fs and fs.remove then
+        pcall(fs.remove, staging, { recursive = true })
     end
-
-    local archive_path = tmp_dir .. "/" .. filename
-    if not mongosh_utils.exec("curl -fsSL -o " .. archive_path .. " " .. url) then
-        mongosh_utils.exec("rm -rf " .. tmp_dir)
-        return false, "Failed to download mongosh"
-    end
-
-    local extract_cmd
-    if ext == "tgz" then
-        extract_cmd = "tar -xzf " .. archive_path .. " -C " .. tmp_dir
-    else
-        extract_cmd = "unzip -qo " .. archive_path .. " -d " .. tmp_dir
-    end
-    if not mongosh_utils.exec(extract_cmd) then
-        mongosh_utils.exec("rm -rf " .. tmp_dir)
-        return false, "Failed to extract mongosh archive"
-    end
-
-    local platform, arch = mongosh_utils.get_platform_info()
-    local extracted_bin = tmp_dir .. "/mongosh-" .. version .. "-" .. platform .. "-" .. arch .. "/bin"
-
-    if not mongosh_utils.exec("cp -f " .. extracted_bin .. "/mongosh " .. target_bin_dir .. "/") then
-        mongosh_utils.exec("rm -rf " .. tmp_dir)
-        return false, "Failed to copy mongosh binary"
-    end
-    -- Copy shared libraries if present (mongosh_crypt_v1.so/.dylib)
-    mongosh_utils.exec("cp -f " .. extracted_bin .. "/mongosh_crypt_v1* " .. target_bin_dir .. "/ 2>/dev/null")
-
-    mongosh_utils.exec("rm -rf " .. tmp_dir)
+    assert(ok, failure)
     print("[mongosh] Successfully installed mongosh " .. version)
-    return true, nil
-end
-
-function mongosh_utils.install_windows(url, filename, version, target_bin_dir)
-    local tmp_dir = os.getenv("TEMP") .. "\\mongosh_install"
-    local ps_mkdir = 'powershell -Command "New-Item -ItemType Directory -Force -Path \'' .. tmp_dir .. '\'"'
-    if not mongosh_utils.exec(ps_mkdir) then
-        return false, "Failed to create temp directory"
-    end
-
-    local archive_path = tmp_dir .. "\\" .. filename
-    local dl_cmd = "curl.exe -fsSL -o \"" .. archive_path .. "\" \"" .. url .. "\""
-    if not mongosh_utils.exec(dl_cmd) then
-        mongosh_utils.exec('powershell -Command "Remove-Item -Recurse -Force \'' .. tmp_dir .. '\'"')
-        return false, "Failed to download mongosh"
-    end
-
-    local extract_cmd = 'powershell -Command "Expand-Archive -Force -Path \''
-        .. archive_path .. '\' -DestinationPath \'' .. tmp_dir .. '\'"'
-    if not mongosh_utils.exec(extract_cmd) then
-        mongosh_utils.exec('powershell -Command "Remove-Item -Recurse -Force \'' .. tmp_dir .. '\'"')
-        return false, "Failed to extract mongosh archive"
-    end
-
-    local extracted_bin = tmp_dir .. "\\mongosh-" .. version .. "-win32-x64\\bin"
-    local copy_cmd = 'powershell -Command "Copy-Item -Force \'' .. extracted_bin .. "\\*\" '" .. target_bin_dir .. "\\'\""
-    if not mongosh_utils.exec(copy_cmd) then
-        mongosh_utils.exec('powershell -Command "Remove-Item -Recurse -Force \'' .. tmp_dir .. '\'"')
-        return false, "Failed to copy mongosh binaries"
-    end
-
-    mongosh_utils.exec('powershell -Command "Remove-Item -Recurse -Force \'' .. tmp_dir .. '\'"')
-    print("[mongosh] Successfully installed mongosh " .. version)
-    return true, nil
 end
 
 return mongosh_utils

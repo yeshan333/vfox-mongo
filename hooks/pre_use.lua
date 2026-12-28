@@ -22,6 +22,6 @@ function PLUGIN:PreUse(ctx)
 
     --- return the version information
     return {
-        version = used_version
+        version = used_version,
     }
 end

@@ -7,6 +7,24 @@ on:
   workflow_dispatch:
 
 jobs:
+  mise:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v3
+        with:
+          install: false
+          cache: false
+      - name: Install with the local mise plugin
+        env:
+          MONGOSH_VERSION: v2.8.3
+        run: |
+          mise plugins link mongo "$PWD"
+          mise ls-remote mongo | grep -Fx '8.0.6'
+          mise install mongo@8.0.6
+          mise exec mongo@8.0.6 -- mongod --version | grep -Fx 'db version v8.0.6'
+          mise exec mongo@8.0.6 -- mongosh --version | grep -Fx '2.8.3'
+
   unit_tests:
     strategy:
       matrix:
@@ -88,23 +106,22 @@ jobs:
         if: runner.os == 'Windows'
         run: scoop install vfox
 
-      - name: add vfox-mongo plugin
-        if: runner.os == 'Windows'
-        run: |
-          vfox add --source https://github.com/${{ github.repository_owner }}/vfox-mongo/archive/$env:GITHUB_REF.zip mongo
+      - name: Test hooks
+        run: vfox plugin test .
 
-      - name: add vfox-mongo plugin
-        if: runner.os != 'Windows'
+      - name: Install the checked-out plugin
         run: |
-          vfox add --source https://github.com/${{ github.repository_owner }}/vfox-mongo/archive/${GITHUB_REF}.zip mongo
+          git archive --format=zip --output=mongo.zip HEAD metadata.lua hooks lib
+          vfox add --source mongo.zip mongo
 
       - name: verify vfox search shows clean version numbers (Unix-like)
         if: runner.os != 'Windows'
         run: |
           # Verify the output does NOT contain platform-specific prefixes
-          output=$(vfox search mongo 2>&1 || true)
+          output=$(vfox search mongo 2>&1)
           echo "$output"
-          if echo "$output" | grep -qE '^[[:space:]]*(x86_64|aarch64|macos|windows)-'; then
+          grep -E '^[[:space:]-]*8\.0\.6$' <<< "$output"
+          if grep -qE '^[[:space:]-]*(x86_64|aarch64|macos|windows)-' <<< "$output"; then
             echo "ERROR: vfox search returned platform-specific version strings instead of clean version numbers"
             exit 1
           fi

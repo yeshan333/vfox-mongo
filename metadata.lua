@@ -13,7 +13,6 @@ PLUGIN.license = "Apache 2.0"
 --- Plugin description
 PLUGIN.description = "mongo vfox plugin, support for managing multiple mongo versions."
 
-
 --- !!! OPTIONAL !!!
 --[[
 NOTE:
