@@ -8,7 +8,7 @@ on:
     paths: ['website/**', '.github/workflows/pages.yaml', 'metadata.lua', 'README.md']
   workflow_dispatch:
   workflow_run:
-    workflows: ['Generate and Publish Manifest']
+    workflows: ['Plugin']
     types: [completed]
     # Tag releases report the tag as head_branch, so do not filter to main.
 
@@ -21,7 +21,10 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success')
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       contains(fromJSON('["push", "workflow_dispatch"]'), github.event.workflow_run.event))
     runs-on: ubuntu-latest
     permissions:
       contents: read

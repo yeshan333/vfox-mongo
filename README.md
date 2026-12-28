@@ -6,11 +6,9 @@
 
 </div>
 
-mongo [vfox](https://github.com/version-fox) plugin. Use the vfox to manage multiple mongo server versions in Linux/Darwin/Windows. vfox-mongo plugin would download and install the mongo server version from : [https://www.mongodb.com/download-center/community/releases/archive].
+Install and switch between [MongoDB Community Server](https://www.mongodb.com/try/download/community-edition/releases/archive) versions on Linux, macOS and Windows with [vfox](https://vfox.dev/) or [mise](https://mise.jdx.dev/).
 
-**mongosh auto-install**: Since MongoDB 6.0+, the legacy `mongo` shell is no longer bundled in the server tarball. This plugin automatically installs the latest [mongosh](https://github.com/mongodb-js/mongosh) alongside the server. The mongosh version list is maintained in-repo ([`mongosh_versions.txt`](assets/mongosh_versions.txt)) and resolved at install time via the [jsdelivr CDN](https://fastly.jsdelivr.net/gh/yeshan333/vfox-mongo@main/assets/mongosh_versions.txt) — no live GitHub API call is made, avoiding rate-limit failures in CI environments.
-
-To install a specific mongosh version, set the `MONGOSH_VERSION` environment variable:
+MongoDB 6.0 removed the legacy `mongo` shell. This plugin installs the latest [mongosh](https://github.com/mongodb-js/mongosh) alongside the server by default. To pin the shell independently, set `MONGOSH_VERSION`:
 
 ```shell
 MONGOSH_VERSION=2.8.3 vfox install mongo@8.0.6
@@ -18,17 +16,16 @@ MONGOSH_VERSION=2.8.3 vfox install mongo@8.0.6
 
 ## How it works
 
-Both `mongod` and `mongosh` versions are maintained in this repo by scheduled GitHub Actions that scrape upstream metadata weekly and commit version lists under `assets/`. At install time the plugin resolves versions via the [jsdelivr CDN](https://fastly.jsdelivr.net/gh/yeshan333/vfox-mongo@main/assets/) — no live calls to GitHub API or MongoDB CDN are needed for version lookup, which avoids rate-limit failures in CI and keeps installs fast.
-
-When `vfox.cache` is available, the plugin caches each list for one hour. Other runtimes, including mise, fetch the lists directly. After selecting the server archive, the plugin reads its `.sha256` file from MongoDB and passes the digest to the runtime. Installation stops if the checksum is unavailable, malformed or names a different archive.
-
-The server checksum does not cover the optional `mongosh` download. The plugin uses the runtime's downloader and extractor when available, falling back to `curl` and `tar` on older runtimes. If the shell installation fails, the plugin prints a warning and keeps the server installed.
-
 <div align="center">
 
-![Version resolution flow](docs/version-flow.svg)
+![Weekly version sync and local installation: match a build, verify and install mongod, then add the optional mongosh shell.](docs/version-flow.svg)
 
 </div>
+
+GitHub Actions refreshes the [server lists on Tuesdays](.github/workflows/update_mongo_versions.yaml) and the [shell list on Thursdays](.github/workflows/update_mongosh_versions.yaml). The plugin reads these lists through jsDelivr without calling the GitHub API at install time. With `vfox.cache`, it reuses each list for one hour. Mise reads the lists directly.
+
+1. `PreInstall` selects the server archive for your platform and reads its `.sha256` file from MongoDB. A missing, malformed or mismatched checksum stops installation.
+2. Once the runtime verifies and installs `mongod`, `PostInstall` downloads `mongosh` separately. The server checksum does not cover the shell. If this step fails, the plugin warns you and keeps the server installed.
 
 ## Usage
 
