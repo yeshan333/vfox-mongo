@@ -1,3 +1,5 @@
+windows-x86_64-9.1.0-alpha1
+windows-x86_64-enterprise-9.1.0-alpha1
 windows-x86_64-9.0.9
 windows-x86_64-enterprise-9.0.9
 windows-x86_64-9.0.8

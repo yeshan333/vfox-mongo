@@ -1,6 +1,1015 @@
 {
     "versions": [
         {
+            "changes": "https://jira.mongodb.org/issues/?jql=project%20%3D%20SERVER%20AND%20fixVersion%20%3D%20%229.1.0-alpha1%22%20ORDER%20BY%20status%20DESC%2C%20priority%20DESC",
+            "continuous_release": false,
+            "current": false,
+            "date": "12/22/2026",
+            "development_release": true,
+            "downloads": [
+                {
+                    "arch": "ppc64le",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-ppc64le-enterprise-rhel81-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "5a33f4dd128cff3fc8fb23d3c9c5696992afaeeb",
+                        "sha256": "681fc9ea94fba32b87eb5f84083366f84e40586cfe1fe7d58e22c6c7f9de0e8d",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-ppc64le-enterprise-rhel81-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "3dd0f3478c28ac782da3da62d1019bb3cc735673",
+                        "sha256": "2a4ed575cc6367466a600767048dfa6c63d7fa42fe234a06d7dda790b86eb5ef",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-ppc64le-enterprise-rhel81-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "bcc2c151a8dbb374a5af196063c58ee67d3fef0e",
+                        "sha256": "eb2af53d83133b446d2ef556aee61ae555b05d6c952031a1ab9bb0143e7ab401",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-ppc64le-enterprise-rhel81-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/yum/redhat/8/mongodb-enterprise/development/ppc64le/RPMS/mongodb-enterprise-unstable-server-9.1.0-1.el8.ppc64le.rpm",
+                        "https://repo.mongodb.com/yum/redhat/8/mongodb-enterprise/development/ppc64le/RPMS/mongodb-enterprise-unstable-mongos-9.1.0-1.el8.ppc64le.rpm",
+                        "https://repo.mongodb.com/yum/redhat/8/mongodb-enterprise/development/ppc64le/RPMS/mongodb-enterprise-unstable-cryptd-9.1.0-1.el8.ppc64le.rpm"
+                    ],
+                    "target": "rhel81"
+                },
+                {
+                    "arch": "ppc64le",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-ppc64le-enterprise-rhel9-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "9127e9d226e1a417cd7b20ecfcc51874a5dbf738",
+                        "sha256": "554c99fc81df1dd38a43bff5a32a3543f252f1d50c40eeb14271f40275004352",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-ppc64le-enterprise-rhel9-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "cf3b33042af2acb437d2610587149d032946dbba",
+                        "sha256": "d2a184b687736c26b5dd49b41726b2d5555b66c443e1b0eccfd0b0593de8d94e",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-ppc64le-enterprise-rhel9-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "37c57d5373bf39e24f7dfd87ed01827073b460c6",
+                        "sha256": "1b0f21036af0218f572383fedf5dbfb2539a7734933765b0c7f463ede6125072",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-ppc64le-enterprise-rhel9-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/yum/redhat/9/mongodb-enterprise/development/ppc64le/RPMS/mongodb-enterprise-unstable-server-9.1.0-1.el9.ppc64le.rpm",
+                        "https://repo.mongodb.com/yum/redhat/9/mongodb-enterprise/development/ppc64le/RPMS/mongodb-enterprise-unstable-mongos-9.1.0-1.el9.ppc64le.rpm",
+                        "https://repo.mongodb.com/yum/redhat/9/mongodb-enterprise/development/ppc64le/RPMS/mongodb-enterprise-unstable-cryptd-9.1.0-1.el9.ppc64le.rpm"
+                    ],
+                    "target": "rhel9"
+                },
+                {
+                    "arch": "ppc64le",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-ppc64le-enterprise-rhel10-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "fa5528545d091b32e5f75df5cd3a1ccf5a2baf79",
+                        "sha256": "ca02359b18a13b85098a3c2ef11bbc04b29ba717dd1c5005e5da04e5fb19fc05",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-ppc64le-enterprise-rhel10-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "4455ccbcf3cb46586a5a721b4a4228374c780752",
+                        "sha256": "1e431cb1a572beffd22cfa4e7e26c8a3f4d6c99fbc20443800a157301159d0b5",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-ppc64le-enterprise-rhel10-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "cf21045f9efbcde178ef38a163d2bc3d4faccd1e",
+                        "sha256": "980e6cbd0ffe74df6d4b4e5c97c002d51bc3c4ae20ce0555ac4c67f9912d9686",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-ppc64le-enterprise-rhel10-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/yum/redhat/10/mongodb-enterprise/development/ppc64le/RPMS/mongodb-enterprise-unstable-server-9.1.0-1.el10.ppc64le.rpm",
+                        "https://repo.mongodb.com/yum/redhat/10/mongodb-enterprise/development/ppc64le/RPMS/mongodb-enterprise-unstable-mongos-9.1.0-1.el10.ppc64le.rpm",
+                        "https://repo.mongodb.com/yum/redhat/10/mongodb-enterprise/development/ppc64le/RPMS/mongodb-enterprise-unstable-cryptd-9.1.0-1.el10.ppc64le.rpm"
+                    ],
+                    "target": "rhel10"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-ubuntu2604-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "84912d63732055d1f6d998cbf932717e243fe47f",
+                        "sha256": "681927efb11415ccd89ad9178c0f15ea014356ccfbd339cbe7204018099ff691",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-ubuntu2604-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "080280201d5cc6e3b48f0ec2bc077e3959cf69ec",
+                        "sha256": "cc327a819ab8f4355b7df043d24669b4804182bf430d1f43e990ba117ea0d8c7",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-x86_64-enterprise-ubuntu2604-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "fcf12c7c7c4213ac7c21e5eae45901e3b06b06ba",
+                        "sha256": "788b0b645cd320b126c41e2c1de3680627fb8daa74a240cbecaba81bd848de40",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-x86_64-enterprise-ubuntu2604-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/apt/ubuntu/dists/resolute/mongodb-enterprise/development/multiverse/binary-amd64/mongodb-enterprise-unstable-server_9.1.0_amd64.deb",
+                        "https://repo.mongodb.com/apt/ubuntu/dists/resolute/mongodb-enterprise/development/multiverse/binary-amd64/mongodb-enterprise-unstable-mongos_9.1.0_amd64.deb",
+                        "https://repo.mongodb.com/apt/ubuntu/dists/resolute/mongodb-enterprise/development/multiverse/binary-amd64/mongodb-enterprise-unstable-cryptd_9.1.0_amd64.deb"
+                    ],
+                    "target": "ubuntu2604"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-ubuntu2404-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "6c3b281f0b404f622fd19d714d3b841ad3d39c4b",
+                        "sha256": "056d73ab47b689933eff5c344dc587db9da8042b6c41ad4ca8ecf384b90952fb",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-ubuntu2404-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "263e3b5c9a40a93b603aaa2a49d0a0ec9a3e60b6",
+                        "sha256": "4018dbdd50eb5a6c7181ef626ed15d55e549462d80a12294674fc4b83e4bee83",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-x86_64-enterprise-ubuntu2404-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "00f6b7917962779b674621a279779ed084a603a9",
+                        "sha256": "831ab476470ab449a8239fe719024a1960477d01a95d944f8466635fb6371b00",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-x86_64-enterprise-ubuntu2404-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/apt/ubuntu/dists/noble/mongodb-enterprise/development/multiverse/binary-amd64/mongodb-enterprise-unstable-server_9.1.0_amd64.deb",
+                        "https://repo.mongodb.com/apt/ubuntu/dists/noble/mongodb-enterprise/development/multiverse/binary-amd64/mongodb-enterprise-unstable-mongos_9.1.0_amd64.deb",
+                        "https://repo.mongodb.com/apt/ubuntu/dists/noble/mongodb-enterprise/development/multiverse/binary-amd64/mongodb-enterprise-unstable-cryptd_9.1.0_amd64.deb"
+                    ],
+                    "target": "ubuntu2404"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2604-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "7de25866aacb8b23761c0fbe8a28ee1797a11a6b",
+                        "sha256": "0c8eff4154e48d4c9764d4709637fbb877d5fccc0fe0e2da7dad567d886df3fa",
+                        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2604-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "targeted",
+                    "packages": [
+                        "https://repo.mongodb.org/apt/ubuntu/dists/resolute/mongodb-org/development/multiverse/binary-amd64/mongodb-org-unstable-server_9.1.0_amd64.deb",
+                        "https://repo.mongodb.org/apt/ubuntu/dists/resolute/mongodb-org/development/multiverse/binary-amd64/mongodb-org-unstable-mongos_9.1.0_amd64.deb"
+                    ],
+                    "target": "ubuntu2604"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2404-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "6cc3599242e1b2a5baa0299bc198d33532d6ddb9",
+                        "sha256": "c4a6bb7d236135e1cf955d8be30725e6540062b370e95bbee3eaa0c679f3d1a9",
+                        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2404-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "targeted",
+                    "packages": [
+                        "https://repo.mongodb.org/apt/ubuntu/dists/noble/mongodb-org/development/multiverse/binary-amd64/mongodb-org-unstable-server_9.1.0_amd64.deb",
+                        "https://repo.mongodb.org/apt/ubuntu/dists/noble/mongodb-org/development/multiverse/binary-amd64/mongodb-org-unstable-mongos_9.1.0_amd64.deb"
+                    ],
+                    "target": "ubuntu2404"
+                },
+                {
+                    "arch": "aarch64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-aarch64-enterprise-ubuntu2604-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "5d53641b05ed6a54604e25d4da91697d1e7f8792",
+                        "sha256": "cb90da1164e0fdf8d10679bd566a36cdaaaedca6d4a3011c6d063fe7b80cc72e",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-aarch64-enterprise-ubuntu2604-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "45da2654f345e865cab7717b7c34886036a55aac",
+                        "sha256": "63b8ec4ec6dff90960583395a852d0fc5a3e3c53daf79f6a2c0aa81c82242cd7",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-aarch64-enterprise-ubuntu2604-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "436fb02674d32466c83e1fc26ea4e2d470b64bb9",
+                        "sha256": "b8d1eb6d75e637f169d13d389d0ddfecc33cc2817a1c8d0ba8b61ec03340f3f7",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-aarch64-enterprise-ubuntu2604-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/apt/ubuntu/dists/resolute/mongodb-enterprise/development/multiverse/binary-arm64/mongodb-enterprise-unstable-server_9.1.0_arm64.deb",
+                        "https://repo.mongodb.com/apt/ubuntu/dists/resolute/mongodb-enterprise/development/multiverse/binary-arm64/mongodb-enterprise-unstable-mongos_9.1.0_arm64.deb",
+                        "https://repo.mongodb.com/apt/ubuntu/dists/resolute/mongodb-enterprise/development/multiverse/binary-arm64/mongodb-enterprise-unstable-cryptd_9.1.0_arm64.deb"
+                    ],
+                    "target": "ubuntu2604"
+                },
+                {
+                    "arch": "aarch64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-aarch64-enterprise-ubuntu2404-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "ad6843541cd192d5d8dbc13416736ced9bb1e87e",
+                        "sha256": "e934017048fef553b2378fffda26a5062f2ba142e06aa092a8a8889f652a3db3",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-aarch64-enterprise-ubuntu2404-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "f5c7c2a61fef0acc39f9d9b0fdee8b43d36c1a55",
+                        "sha256": "0b76ef3bb18a30f2e70f763e4eafd35b2ed73ea8290371cc7260b985d2c8c938",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-aarch64-enterprise-ubuntu2404-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "366d7648452f98759ad486cc58fdbda7c61eeede",
+                        "sha256": "39cf1fdf3af3221c688fb561da7e7add5b4130846752ddaa1b810d43677dd094",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-aarch64-enterprise-ubuntu2404-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/apt/ubuntu/dists/noble/mongodb-enterprise/development/multiverse/binary-arm64/mongodb-enterprise-unstable-server_9.1.0_arm64.deb",
+                        "https://repo.mongodb.com/apt/ubuntu/dists/noble/mongodb-enterprise/development/multiverse/binary-arm64/mongodb-enterprise-unstable-mongos_9.1.0_arm64.deb",
+                        "https://repo.mongodb.com/apt/ubuntu/dists/noble/mongodb-enterprise/development/multiverse/binary-arm64/mongodb-enterprise-unstable-cryptd_9.1.0_arm64.deb"
+                    ],
+                    "target": "ubuntu2404"
+                },
+                {
+                    "arch": "aarch64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/linux/mongodb-linux-aarch64-ubuntu2604-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "e21175edeb28d265de095d84ce330371a086f460",
+                        "sha256": "a5dfcc95e5d4ea02ca0ba746e20d8824cb9ca02f041bc4df048c4c8b5bd6c8ee",
+                        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-aarch64-ubuntu2604-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "targeted",
+                    "packages": [
+                        "https://repo.mongodb.org/apt/ubuntu/dists/resolute/mongodb-org/development/multiverse/binary-arm64/mongodb-org-unstable-server_9.1.0_arm64.deb",
+                        "https://repo.mongodb.org/apt/ubuntu/dists/resolute/mongodb-org/development/multiverse/binary-arm64/mongodb-org-unstable-mongos_9.1.0_arm64.deb"
+                    ],
+                    "target": "ubuntu2604"
+                },
+                {
+                    "arch": "aarch64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/linux/mongodb-linux-aarch64-ubuntu2404-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "c09567b5313be1259d5575916263c8f2d4298730",
+                        "sha256": "9b5dc0069e59f8ebbbbba5c39415b039fad504fca9a1aca94fdd63ff2c8c0746",
+                        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-aarch64-ubuntu2404-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "targeted",
+                    "packages": [
+                        "https://repo.mongodb.org/apt/ubuntu/dists/noble/mongodb-org/development/multiverse/binary-arm64/mongodb-org-unstable-server_9.1.0_arm64.deb",
+                        "https://repo.mongodb.org/apt/ubuntu/dists/noble/mongodb-org/development/multiverse/binary-arm64/mongodb-org-unstable-mongos_9.1.0_arm64.deb"
+                    ],
+                    "target": "ubuntu2404"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-ubuntu2204-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "adde614a213e7e1c4d1737c25a980405ce06254a",
+                        "sha256": "de46a8d8ac9539d1b67c6d8f27aed62ff7554f8fcba88024747c3844015b3250",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-ubuntu2204-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "748a5de7ba814bdcd3aa6ca2efbf6ec2f10713b6",
+                        "sha256": "f1eb7198e575f343585f8d2df878bf03406f5cb8ab0164216f2be91d59a7d35c",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-x86_64-enterprise-ubuntu2204-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "987f79f27b739f0039d8362a8ca71a1e79592843",
+                        "sha256": "8448c800757ac5eb67879ed4f27ddf8ceab5de8ae92fc7c585967996b96574d6",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-x86_64-enterprise-ubuntu2204-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/apt/ubuntu/dists/jammy/mongodb-enterprise/development/multiverse/binary-amd64/mongodb-enterprise-unstable-server_9.1.0_amd64.deb",
+                        "https://repo.mongodb.com/apt/ubuntu/dists/jammy/mongodb-enterprise/development/multiverse/binary-amd64/mongodb-enterprise-unstable-mongos_9.1.0_amd64.deb",
+                        "https://repo.mongodb.com/apt/ubuntu/dists/jammy/mongodb-enterprise/development/multiverse/binary-amd64/mongodb-enterprise-unstable-cryptd_9.1.0_amd64.deb"
+                    ],
+                    "target": "ubuntu2204"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2204-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "187128758bbf63fb4f6634c1fa8fb262a0a58196",
+                        "sha256": "56b7233a9546186fcf215e2fe895ba76ddda01b534046a6c4be6704d5e88b941",
+                        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2204-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "targeted",
+                    "packages": [
+                        "https://repo.mongodb.org/apt/ubuntu/dists/jammy/mongodb-org/development/multiverse/binary-amd64/mongodb-org-unstable-server_9.1.0_amd64.deb",
+                        "https://repo.mongodb.org/apt/ubuntu/dists/jammy/mongodb-org/development/multiverse/binary-amd64/mongodb-org-unstable-mongos_9.1.0_amd64.deb"
+                    ],
+                    "target": "ubuntu2204"
+                },
+                {
+                    "arch": "aarch64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-aarch64-enterprise-ubuntu2204-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "fed85528c064969a2a33319adfd60b0bed56843c",
+                        "sha256": "fd115c451d90d92adbc3dab1a7f0ff092dfb073b3273f10f68145cf6b395285d",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-aarch64-enterprise-ubuntu2204-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "e0d7be3d10ffdca6efa50ad6eecd2668560e991f",
+                        "sha256": "5b908fb5223678133509c6526b216af9b52a3dda50a2fffbb9cd99e037233da1",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-aarch64-enterprise-ubuntu2204-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "b6cb1b29eed94c156ee3e97d87fbc4072b104c5d",
+                        "sha256": "7af7f14055b1408cf0095ed04d25931dd83d0f120ba21779ebc07c50904d01ce",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-aarch64-enterprise-ubuntu2204-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/apt/ubuntu/dists/jammy/mongodb-enterprise/development/multiverse/binary-arm64/mongodb-enterprise-unstable-server_9.1.0_arm64.deb",
+                        "https://repo.mongodb.com/apt/ubuntu/dists/jammy/mongodb-enterprise/development/multiverse/binary-arm64/mongodb-enterprise-unstable-mongos_9.1.0_arm64.deb",
+                        "https://repo.mongodb.com/apt/ubuntu/dists/jammy/mongodb-enterprise/development/multiverse/binary-arm64/mongodb-enterprise-unstable-cryptd_9.1.0_arm64.deb"
+                    ],
+                    "target": "ubuntu2204"
+                },
+                {
+                    "arch": "aarch64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/linux/mongodb-linux-aarch64-ubuntu2204-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "8ddaff18ddc78fc6336a171edc19bd8911fcc7b2",
+                        "sha256": "95537244f03d06fe8e98b030383b46ec48238e9f207bc518538d343859907721",
+                        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-aarch64-ubuntu2204-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "targeted",
+                    "packages": [
+                        "https://repo.mongodb.org/apt/ubuntu/dists/jammy/mongodb-org/development/multiverse/binary-arm64/mongodb-org-unstable-server_9.1.0_arm64.deb",
+                        "https://repo.mongodb.org/apt/ubuntu/dists/jammy/mongodb-org/development/multiverse/binary-arm64/mongodb-org-unstable-mongos_9.1.0_arm64.deb"
+                    ],
+                    "target": "ubuntu2204"
+                },
+                {
+                    "arch": "s390x",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-s390x-enterprise-rhel83-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "944e66d960b5793d3b9beea7c41acc2914fdfa21",
+                        "sha256": "30eaee17e40b554c1faf966082994b997af028680882bf0596a301e860c9b019",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-s390x-enterprise-rhel83-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "353c4e58c54b60842b77ad4a3fad84e7a72b59ee",
+                        "sha256": "9a39395736f09279efe66194df77ae60e44611ece7e8c74d4ddafe02cf074750",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-s390x-enterprise-rhel83-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "7af98c23ab7c0da41e243f327c9df8b5bfb59953",
+                        "sha256": "a0f8d9ec59a3b203dcc0bf1dacfa3c036a2cbb06d6682f43ee21b77bc6f5ae56",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-s390x-enterprise-rhel83-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/yum/redhat/8/mongodb-enterprise/development/s390x/RPMS/mongodb-enterprise-unstable-server-9.1.0-1.el8.s390x.rpm",
+                        "https://repo.mongodb.com/yum/redhat/8/mongodb-enterprise/development/s390x/RPMS/mongodb-enterprise-unstable-mongos-9.1.0-1.el8.s390x.rpm",
+                        "https://repo.mongodb.com/yum/redhat/8/mongodb-enterprise/development/s390x/RPMS/mongodb-enterprise-unstable-cryptd-9.1.0-1.el8.s390x.rpm"
+                    ],
+                    "target": "rhel83"
+                },
+                {
+                    "arch": "s390x",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-s390x-enterprise-rhel9-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "81ab30d6b4b349dd869306dcc173610fdc29f63c",
+                        "sha256": "ec24ac86bb9fc672240cf2e309c88c07dca13bf9a13175aa6e61c23d18da420f",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-s390x-enterprise-rhel9-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "9517e48336ede4517a4adc3483ad160e55aea5e1",
+                        "sha256": "d0c9dad70610e71fb8c824ea3ce2e1d976b88c92cb6fb4032aae7fb8acf051fd",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-s390x-enterprise-rhel9-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "2e48d8970a9cf2ffd11aecccd29514cef29f35e4",
+                        "sha256": "ef0785b72f77bdfd01407ea4d60882f218ed76e8a0096f0f5a2868d00f7dad37",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-s390x-enterprise-rhel9-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/yum/redhat/9/mongodb-enterprise/development/s390x/RPMS/mongodb-enterprise-unstable-server-9.1.0-1.el9.s390x.rpm",
+                        "https://repo.mongodb.com/yum/redhat/9/mongodb-enterprise/development/s390x/RPMS/mongodb-enterprise-unstable-mongos-9.1.0-1.el9.s390x.rpm",
+                        "https://repo.mongodb.com/yum/redhat/9/mongodb-enterprise/development/s390x/RPMS/mongodb-enterprise-unstable-cryptd-9.1.0-1.el9.s390x.rpm"
+                    ],
+                    "target": "rhel9"
+                },
+                {
+                    "arch": "s390x",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-s390x-enterprise-rhel10-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "20c6c10eae665726ccaa83e58fe28390f2eea0cd",
+                        "sha256": "5bffaf6401a32529e943f162458df79d868fa80d9180025efb69094b917ac8f1",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-s390x-enterprise-rhel10-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "4b83fc370e14d29d88a488bc04f97a8f8f191278",
+                        "sha256": "d231290fde253d579fca04e644efa380832fa9ba39afe1762c3526781f57a177",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-s390x-enterprise-rhel10-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "b00642d6ac9b4c28d2190bcab3d5c6ac0f951a28",
+                        "sha256": "6e0b1a73bdfd255c59f8c37444b86efeefb15c5fc4cbe2c5883e10e81b5509a4",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-s390x-enterprise-rhel10-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/yum/redhat/10/mongodb-enterprise/development/s390x/RPMS/mongodb-enterprise-unstable-server-9.1.0-1.el10.s390x.rpm",
+                        "https://repo.mongodb.com/yum/redhat/10/mongodb-enterprise/development/s390x/RPMS/mongodb-enterprise-unstable-mongos-9.1.0-1.el10.s390x.rpm",
+                        "https://repo.mongodb.com/yum/redhat/10/mongodb-enterprise/development/s390x/RPMS/mongodb-enterprise-unstable-cryptd-9.1.0-1.el10.s390x.rpm"
+                    ],
+                    "target": "rhel10"
+                },
+                {
+                    "arch": "arm64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/osx/mongodb-macos-arm64-enterprise-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "aadf947d4eb87b64ee24afe782fd4ec93a43cf27",
+                        "sha256": "5efb7bc87b42bf50442d613c7160d7f62c3c188d68fced975666ca3ddb87dc2e",
+                        "url": "https://downloads.mongodb.com/osx/mongodb-macos-arm64-enterprise-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "9c74053f235dd7778d9a762c1f0b24355f39301c",
+                        "sha256": "74b1f60aace4447ecb27a9ed6745000c59d417b2b82137d433ba4558edce7378",
+                        "url": "https://downloads.mongodb.com/osx/mongo_crypt_shared_v1-macos-arm64-enterprise-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "75dddccb10a1d0e915cac4b3204292d2307fdabe",
+                        "sha256": "b52e51963cd9e886b62c92916957e3aa81d371a8d1525f9b62da55594779d3ba",
+                        "url": "https://downloads.mongodb.com/osx/mongodb-cryptd-macos-arm64-enterprise-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "target": "macos"
+                },
+                {
+                    "arch": "arm64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/osx/mongodb-macos-arm64-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "a4417f0eae9f648a0cc3ca2069b9a5e955a1e1a8",
+                        "sha256": "7cb2c9b56588ae8d005c4eb2239b9781c886c4126ce6b97fec5e48dd09476b20",
+                        "url": "https://fastdl.mongodb.org/osx/mongodb-macos-arm64-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "base",
+                    "target": "macos"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/osx/mongodb-macos-x86_64-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "49cdb55f5cf2702fa920a011e4a1984614b30677",
+                        "sha256": "cbb8c20a721ee4cc3094fb860a01b7890173c113f54bf7ace1efaae3cc54adde",
+                        "url": "https://fastdl.mongodb.org/osx/mongodb-macos-x86_64-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "base",
+                    "target": "macos"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-debian13-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "a2b79ea764fda9d21fcbf97ecf50550958ed29a2",
+                        "sha256": "134dddc76f51bee454646dda9d7a733debba38a3a907841ed8df69d356086fca",
+                        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-debian13-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "targeted",
+                    "packages": [
+                        "https://repo.mongodb.org/apt/debian/dists/trixie/mongodb-org/development/main/binary-amd64/mongodb-org-unstable-server_9.1.0_amd64.deb",
+                        "https://repo.mongodb.org/apt/debian/dists/trixie/mongodb-org/development/main/binary-amd64/mongodb-org-unstable-mongos_9.1.0_amd64.deb"
+                    ],
+                    "target": "debian13"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-debian13-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "a07153219e93e4585821fccf4b571cb6679eef53",
+                        "sha256": "04fd5b2955baa6e0c32571551eb2518f5e1b6dec8eabd20bdfbdbd862b7306b2",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-debian13-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "54c4c43c8f282b4e9f5f95a2332e3ff0fc8387f2",
+                        "sha256": "c28d785794ce8d98daccb324037f1b3619ac1206f544362e3e8725e85ff95245",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-x86_64-enterprise-debian13-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "c60ac381f0b14e0edb4d9cfd37aa9fdf057ad4d9",
+                        "sha256": "7a6900478d4660b043547680df2c8e854f17ad43907890996319f6369e99feff",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-x86_64-enterprise-debian13-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/apt/debian/dists/trixie/mongodb-enterprise/development/main/binary-amd64/mongodb-enterprise-unstable-server_9.1.0_amd64.deb",
+                        "https://repo.mongodb.com/apt/debian/dists/trixie/mongodb-enterprise/development/main/binary-amd64/mongodb-enterprise-unstable-mongos_9.1.0_amd64.deb",
+                        "https://repo.mongodb.com/apt/debian/dists/trixie/mongodb-enterprise/development/main/binary-amd64/mongodb-enterprise-unstable-cryptd_9.1.0_amd64.deb"
+                    ],
+                    "target": "debian13"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-debian12-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "77bcaa235e32cea24471546aacdb2d08be9a34ce",
+                        "sha256": "6062a89ed7c6cd06dd23f7c28f19a45e2ffdd58b2059f59674d513bb7c3f6eaa",
+                        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-debian12-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "targeted",
+                    "packages": [
+                        "https://repo.mongodb.org/apt/debian/dists/bookworm/mongodb-org/development/main/binary-amd64/mongodb-org-unstable-server_9.1.0_amd64.deb",
+                        "https://repo.mongodb.org/apt/debian/dists/bookworm/mongodb-org/development/main/binary-amd64/mongodb-org-unstable-mongos_9.1.0_amd64.deb"
+                    ],
+                    "target": "debian12"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-debian12-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "78359d0c48125f129db909920e8ee829726037dc",
+                        "sha256": "ea1677953ff81c7466194634ba9f8c2145aaa84ad8cb5bb6d82473ded61a14da",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-debian12-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "ca1859702c7051457621bc2dd15ef627324ca51e",
+                        "sha256": "72d0343d95de143726c9f0b8549c997b3eab6154e2b3c4531903c87fc34c2f05",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-x86_64-enterprise-debian12-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "7337146a98e93ae98b7b1faa63991501a9c101fb",
+                        "sha256": "daf0176bb54d80c99d4a41de33f3f45325bbdb1ccd8095190a4c32f64b73cea6",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-x86_64-enterprise-debian12-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/apt/debian/dists/bookworm/mongodb-enterprise/development/main/binary-amd64/mongodb-enterprise-unstable-server_9.1.0_amd64.deb",
+                        "https://repo.mongodb.com/apt/debian/dists/bookworm/mongodb-enterprise/development/main/binary-amd64/mongodb-enterprise-unstable-mongos_9.1.0_amd64.deb",
+                        "https://repo.mongodb.com/apt/debian/dists/bookworm/mongodb-enterprise/development/main/binary-amd64/mongodb-enterprise-unstable-cryptd_9.1.0_amd64.deb"
+                    ],
+                    "target": "debian12"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "sha1": "3ff430b8d3f94a35163a33334da05a4c61a4f007",
+                        "sha256": "dca194b39bc8cee3fda265e866a790f4dddf0e4039b3f47965c9d165cbb26058",
+                        "url": "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.1.0-alpha1.zip"
+                    },
+                    "edition": "base",
+                    "msi": "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.1.0-alpha1-signed.msi",
+                    "target": "windows"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "sha1": "9018ff9b1b36e77828bfaa473e7b5a0ee255234b",
+                        "sha256": "5769ab8d25b58bf455023dd01e39e79e79be370bc93703bedfa60a16e6446154",
+                        "url": "https://downloads.mongodb.com/windows/mongodb-windows-x86_64-enterprise-9.1.0-alpha1.zip"
+                    },
+                    "crypt_shared": {
+                        "sha1": "6e06c1a50c1ef2030574c01a381766bcc1af8017",
+                        "sha256": "135b6cf207f27c1c21ae2991e4e5724b6be8ce2197be7165546cdf27976f4027",
+                        "url": "https://downloads.mongodb.com/windows/mongo_crypt_shared_v1-windows-x86_64-enterprise-9.1.0-alpha1.zip"
+                    },
+                    "cryptd": {
+                        "sha1": "a0f8ae06ebab563986ae3e9c3978822abf33c061",
+                        "sha256": "43753eb252e2f912983b75635b78c41c0bd304a21699289274fc5631ecc54881",
+                        "url": "https://downloads.mongodb.com/windows/mongodb-cryptd-windows-x86_64-enterprise-9.1.0-alpha1.zip"
+                    },
+                    "edition": "enterprise",
+                    "msi": "https://downloads.mongodb.com/windows/mongodb-windows-x86_64-enterprise-9.1.0-alpha1-signed.msi",
+                    "packages": [
+                        "https://downloads.mongodb.com/windows/mongodb-windows-x86_64-enterprise-9.1.0-alpha1-signed.msi"
+                    ],
+                    "target": "windows"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/osx/mongodb-macos-x86_64-enterprise-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "638c76b1f28048a26990393223e02df84832d7ad",
+                        "sha256": "644edae652ff38a14c407ad97436f0b660894e003dbbb08c3b4bec626252af77",
+                        "url": "https://downloads.mongodb.com/osx/mongodb-macos-x86_64-enterprise-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "3d64236f4dbac2aa351b4bfd50ba9ee0cda0233b",
+                        "sha256": "f277311ec7b33ab6fb4d87e8fb4127cf8f13fad69bcb080411ae5b62e658a210",
+                        "url": "https://downloads.mongodb.com/osx/mongo_crypt_shared_v1-macos-x86_64-enterprise-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "e88221864479046d493bc2c362742afa9391561f",
+                        "sha256": "10b059a151b86065312c60d6066b6181f5e0be1bcc4e46cc61aadbb69649acb1",
+                        "url": "https://downloads.mongodb.com/osx/mongodb-cryptd-macos-x86_64-enterprise-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "target": "macos"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-suse16-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "a8ca2cd92bff57ec045904bc611ccd212288ea90",
+                        "sha256": "f68364a39df34f5b315f684f131272d7789884a8fc29e4f1090560f57b02fee4",
+                        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-suse16-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "targeted",
+                    "packages": [
+                        "https://repo.mongodb.org/zypper/suse/16/mongodb-org/development/x86_64/RPMS/mongodb-org-unstable-server-9.1.0-1.suse16.x86_64.rpm",
+                        "https://repo.mongodb.org/zypper/suse/16/mongodb-org/development/x86_64/RPMS/mongodb-org-unstable-mongos-9.1.0-1.suse16.x86_64.rpm"
+                    ],
+                    "target": "suse16"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-suse15-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "a24b162cc729f68706c72c97dbca187ac0272cfe",
+                        "sha256": "512cbb45b297efae2de56941b56ed873b4ff1fff7cb97d3517e42bb6c9191f42",
+                        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-suse15-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "targeted",
+                    "packages": [
+                        "https://repo.mongodb.org/zypper/suse/15/mongodb-org/development/x86_64/RPMS/mongodb-org-unstable-server-9.1.0-1.suse15.x86_64.rpm",
+                        "https://repo.mongodb.org/zypper/suse/15/mongodb-org/development/x86_64/RPMS/mongodb-org-unstable-mongos-9.1.0-1.suse15.x86_64.rpm"
+                    ],
+                    "target": "suse15"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-suse16-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "9105bfcb64f10b45477f717751c41f458e666742",
+                        "sha256": "07d20602c92d469de7bcbaee78857ecfca0c042a6ea25222003311140886285b",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-suse16-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "ab28e54a5dcc8c7be6b106878bad33dce2bc337c",
+                        "sha256": "33a7b22dece9ff62eb8df19e4c5bbe363234c2e60b53969bafc604b7edfd8ae5",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-x86_64-enterprise-suse16-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "b8f4724074551a9fca59af39bc7984bb47d29875",
+                        "sha256": "4aa039c95c7c26861b10678c4a2e4a04100f3670d34f5f4ae7b3bd89d6b826d4",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-x86_64-enterprise-suse16-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/zypper/suse/16/mongodb-enterprise/development/x86_64/RPMS/mongodb-enterprise-unstable-server-9.1.0-1.suse16.x86_64.rpm",
+                        "https://repo.mongodb.com/zypper/suse/16/mongodb-enterprise/development/x86_64/RPMS/mongodb-enterprise-unstable-mongos-9.1.0-1.suse16.x86_64.rpm",
+                        "https://repo.mongodb.com/zypper/suse/16/mongodb-enterprise/development/x86_64/RPMS/mongodb-enterprise-unstable-cryptd-9.1.0-1.suse16.x86_64.rpm"
+                    ],
+                    "target": "suse16"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-suse15-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "aefb705f632a1b6e6df5f7cac2ccaf7b5ca7ac5f",
+                        "sha256": "284da9e695344d349e35073485a2a57bcd22b9ef613f601bde7d4a5fe8588cd4",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-suse15-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "899e1143168364bd4c696ff9af38ba2dc294f184",
+                        "sha256": "7f9f578e0c497fd9745ab8ab0a661456e6a285d1674e68b188add4fc90e16d97",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-x86_64-enterprise-suse15-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "d590bf9c644c4cb18f980acac3fce83dc647d768",
+                        "sha256": "1a1426d9d183eced142ccf31e4b514391356cf853d60bc63068a4c363a060e8c",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-x86_64-enterprise-suse15-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/zypper/suse/15/mongodb-enterprise/development/x86_64/RPMS/mongodb-enterprise-unstable-server-9.1.0-1.suse15.x86_64.rpm",
+                        "https://repo.mongodb.com/zypper/suse/15/mongodb-enterprise/development/x86_64/RPMS/mongodb-enterprise-unstable-mongos-9.1.0-1.suse15.x86_64.rpm",
+                        "https://repo.mongodb.com/zypper/suse/15/mongodb-enterprise/development/x86_64/RPMS/mongodb-enterprise-unstable-cryptd-9.1.0-1.suse15.x86_64.rpm"
+                    ],
+                    "target": "suse15"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-rhel93-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "73d76674675384327c7593ef8edfab376291ae37",
+                        "sha256": "559243bee3c05322467fe0dd05cd5847c13f434da14b801b9d8c4c86467dd049",
+                        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-rhel93-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "targeted",
+                    "packages": [
+                        "https://repo.mongodb.org/yum/redhat/9/mongodb-org/development/x86_64/RPMS/mongodb-org-unstable-server-9.1.0-1.el9.x86_64.rpm",
+                        "https://repo.mongodb.org/yum/redhat/9/mongodb-org/development/x86_64/RPMS/mongodb-org-unstable-mongos-9.1.0-1.el9.x86_64.rpm"
+                    ],
+                    "target": "rhel93"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-rhel93-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "ef92881f0946d1ea623417b96e8751be6daf7d11",
+                        "sha256": "9f4f15a6a7cc9f5d068bd95b256373cab7980f8faf0fd25b0d9dc11e5724d740",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-rhel93-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "09f1ed651e8900a5ef48c3effb7af9b659378ff2",
+                        "sha256": "c15bdd31cb615715a39f2080119bc858173635518cdee1e3ba91911c22c77a5b",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-x86_64-enterprise-rhel93-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "ef5069a46d4a04ac9105eb0303da4af011b09bf4",
+                        "sha256": "4feda59c0e24e106025210e313317cfb7a00b0d739a11097eb986191a7067ec9",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-x86_64-enterprise-rhel93-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/yum/redhat/9/mongodb-enterprise/development/x86_64/RPMS/mongodb-enterprise-unstable-server-9.1.0-1.el9.x86_64.rpm",
+                        "https://repo.mongodb.com/yum/redhat/9/mongodb-enterprise/development/x86_64/RPMS/mongodb-enterprise-unstable-mongos-9.1.0-1.el9.x86_64.rpm",
+                        "https://repo.mongodb.com/yum/redhat/9/mongodb-enterprise/development/x86_64/RPMS/mongodb-enterprise-unstable-cryptd-9.1.0-1.el9.x86_64.rpm"
+                    ],
+                    "target": "rhel93"
+                },
+                {
+                    "arch": "aarch64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/linux/mongodb-linux-aarch64-rhel93-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "550c7f12135792ff151c57bcee7d4622bd7be40d",
+                        "sha256": "d4456115268ea257b6a7c8d898257f71151295965776ead98ae8047902eeb948",
+                        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-aarch64-rhel93-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "targeted",
+                    "packages": [
+                        "https://repo.mongodb.org/yum/redhat/9/mongodb-org/development/aarch64/RPMS/mongodb-org-unstable-server-9.1.0-1.el9.aarch64.rpm",
+                        "https://repo.mongodb.org/yum/redhat/9/mongodb-org/development/aarch64/RPMS/mongodb-org-unstable-mongos-9.1.0-1.el9.aarch64.rpm"
+                    ],
+                    "target": "rhel93"
+                },
+                {
+                    "arch": "aarch64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-aarch64-enterprise-rhel93-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "dd1d2b406b68dae89a95c635c22376002d7d48af",
+                        "sha256": "f1cf647335de8426563ff31a1b9d4f2dde381880e8cdf6360972998c6edb90ee",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-aarch64-enterprise-rhel93-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "82842ca0c44d6dd845d208a7052b3df536151f7e",
+                        "sha256": "c7fa34047c66a941abf3e5c6b385a29ae9b22ad8c011351695ef7985561c4da0",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-aarch64-enterprise-rhel93-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "e87211997e26f9839542a9d22939739d6747546b",
+                        "sha256": "a2ec12f922d8445ae9f7f5546d4ef4f9c06e2771963a8464e1154bd54599c715",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-aarch64-enterprise-rhel93-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/yum/redhat/9/mongodb-enterprise/development/aarch64/RPMS/mongodb-enterprise-unstable-server-9.1.0-1.el9.aarch64.rpm",
+                        "https://repo.mongodb.com/yum/redhat/9/mongodb-enterprise/development/aarch64/RPMS/mongodb-enterprise-unstable-mongos-9.1.0-1.el9.aarch64.rpm",
+                        "https://repo.mongodb.com/yum/redhat/9/mongodb-enterprise/development/aarch64/RPMS/mongodb-enterprise-unstable-cryptd-9.1.0-1.el9.aarch64.rpm"
+                    ],
+                    "target": "rhel93"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-rhel10-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "8a71d7cd6ac2a22d2cbf117514a564ca1bb855f9",
+                        "sha256": "b8ccba0eaa132d83aba02adb82219925a8f6cadf07b79629a375c4c1e87630ea",
+                        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-rhel10-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "targeted",
+                    "packages": [
+                        "https://repo.mongodb.org/yum/redhat/10/mongodb-org/development/x86_64/RPMS/mongodb-org-unstable-server-9.1.0-1.el10.x86_64.rpm",
+                        "https://repo.mongodb.org/yum/redhat/10/mongodb-org/development/x86_64/RPMS/mongodb-org-unstable-mongos-9.1.0-1.el10.x86_64.rpm"
+                    ],
+                    "target": "rhel10"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-rhel10-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "58fa89d2af9f54331be0a26d3246adff7b87b559",
+                        "sha256": "8df659ac95162ffd3fd6121296988e641aa140e21cf26d031fe94dcb3a6b91a8",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-rhel10-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "9aa8624687fc002620beaa4a5eb7fd290942d7b3",
+                        "sha256": "300684a34b5ffd501abaa8180cd63a0c19b5b6c23cc9e1475b3db9cd91a8e2de",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-x86_64-enterprise-rhel10-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "55af26765875e7cff50affa34c59298cceec9df2",
+                        "sha256": "8ba8373a7479191e1f4e419abc2d5d8b6dc22bd02912fc8b02781f6bca8d5a8c",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-x86_64-enterprise-rhel10-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/yum/redhat/10/mongodb-enterprise/development/x86_64/RPMS/mongodb-enterprise-unstable-server-9.1.0-1.el10.x86_64.rpm",
+                        "https://repo.mongodb.com/yum/redhat/10/mongodb-enterprise/development/x86_64/RPMS/mongodb-enterprise-unstable-mongos-9.1.0-1.el10.x86_64.rpm",
+                        "https://repo.mongodb.com/yum/redhat/10/mongodb-enterprise/development/x86_64/RPMS/mongodb-enterprise-unstable-cryptd-9.1.0-1.el10.x86_64.rpm"
+                    ],
+                    "target": "rhel10"
+                },
+                {
+                    "arch": "aarch64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/linux/mongodb-linux-aarch64-rhel10-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "cb980353e0e444422c65727f74385ac21c9b46b6",
+                        "sha256": "46ad836c720b3dd682e71cc00fe6a8711379266b4bd230fd9ec27bf31046afbb",
+                        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-aarch64-rhel10-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "targeted",
+                    "packages": [
+                        "https://repo.mongodb.org/yum/redhat/10/mongodb-org/development/aarch64/RPMS/mongodb-org-unstable-server-9.1.0-1.el10.aarch64.rpm",
+                        "https://repo.mongodb.org/yum/redhat/10/mongodb-org/development/aarch64/RPMS/mongodb-org-unstable-mongos-9.1.0-1.el10.aarch64.rpm"
+                    ],
+                    "target": "rhel10"
+                },
+                {
+                    "arch": "aarch64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-aarch64-enterprise-rhel10-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "637f88c3d5575a530eab758fdd439c13ccfa2dc9",
+                        "sha256": "769b751824b80209d2882b34ce1e692dec18d3f7930f87e4df9638399c8e406e",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-aarch64-enterprise-rhel10-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "ba334b33771a333ca67170e7bad5015b1f8adfa1",
+                        "sha256": "0f591ed916b590d363c908406b5bb051f63435ae0b745d34e3c0a56cbcd7120f",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-aarch64-enterprise-rhel10-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "83eb32d911448b152d124f4e3ed7ae8109cfdcbe",
+                        "sha256": "97da114601d9dbfcccc4fa8b73b9cd8ec4c7a82af83c35fb54ebe2398cd39ca8",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-aarch64-enterprise-rhel10-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/yum/redhat/10/mongodb-enterprise/development/aarch64/RPMS/mongodb-enterprise-unstable-server-9.1.0-1.el10.aarch64.rpm",
+                        "https://repo.mongodb.com/yum/redhat/10/mongodb-enterprise/development/aarch64/RPMS/mongodb-enterprise-unstable-mongos-9.1.0-1.el10.aarch64.rpm",
+                        "https://repo.mongodb.com/yum/redhat/10/mongodb-enterprise/development/aarch64/RPMS/mongodb-enterprise-unstable-cryptd-9.1.0-1.el10.aarch64.rpm"
+                    ],
+                    "target": "rhel10"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-rhel8-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "e8efd6d7db40f3efc3dd7dd817e1ef1d948dae0a",
+                        "sha256": "ffd5dcce15b05d7f4d860a7dee6c004e9757b4ac0da946b558fd107c7dbd9459",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-rhel8-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "add8eb6cff1f1c20d101b53c20eb2ff58321e238",
+                        "sha256": "892c4f27a3401d747b6754289e0e59af18db2f6b76dfea45ad0172ac2435d0cc",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-x86_64-enterprise-rhel8-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "53e6a471bc3591dad6bed7508334334f8a401f66",
+                        "sha256": "39ed3570001972d4d52eae943a89cc83bfeaedc13f0515ae4cb98d6ce5c7dc3a",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-x86_64-enterprise-rhel8-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/yum/redhat/8/mongodb-enterprise/development/x86_64/RPMS/mongodb-enterprise-unstable-server-9.1.0-1.el8.x86_64.rpm",
+                        "https://repo.mongodb.com/yum/redhat/8/mongodb-enterprise/development/x86_64/RPMS/mongodb-enterprise-unstable-mongos-9.1.0-1.el8.x86_64.rpm",
+                        "https://repo.mongodb.com/yum/redhat/8/mongodb-enterprise/development/x86_64/RPMS/mongodb-enterprise-unstable-cryptd-9.1.0-1.el8.x86_64.rpm"
+                    ],
+                    "target": "rhel8"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-rhel8-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "06793572d3db96a9906b0225c635aec9989b153a",
+                        "sha256": "b656acf956774048c608770f4b615b10c1a84c7e9d45d24276008d79534a6a89",
+                        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-rhel8-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "targeted",
+                    "packages": [
+                        "https://repo.mongodb.org/yum/redhat/8/mongodb-org/development/x86_64/RPMS/mongodb-org-unstable-server-9.1.0-1.el8.x86_64.rpm",
+                        "https://repo.mongodb.org/yum/redhat/8/mongodb-org/development/x86_64/RPMS/mongodb-org-unstable-mongos-9.1.0-1.el8.x86_64.rpm"
+                    ],
+                    "target": "rhel8"
+                },
+                {
+                    "arch": "aarch64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-aarch64-enterprise-rhel8-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "8c8b88cf35ed7b0def2438b124b8a74d8a9b5281",
+                        "sha256": "5f066c688a2e6f5734ce4fa23df19df037d32d4dcc9010a5d9c0a0bff314b347",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-aarch64-enterprise-rhel8-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "df598bc8b2088914142c579719a10b3a7b78806c",
+                        "sha256": "460170c00e8a49af4954f715e914b7b39a73b6ed091294f8ab843360584d738b",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-aarch64-enterprise-rhel8-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "02575efd4f51d8859051b794bd74628c2b4baf3c",
+                        "sha256": "bcdbeb69982106e50395509bad3e9a5b714aadf2f2c6d3675bca8ccc3bd91a25",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-aarch64-enterprise-rhel8-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/yum/redhat/8/mongodb-enterprise/development/aarch64/RPMS/mongodb-enterprise-unstable-server-9.1.0-1.el8.aarch64.rpm",
+                        "https://repo.mongodb.com/yum/redhat/8/mongodb-enterprise/development/aarch64/RPMS/mongodb-enterprise-unstable-mongos-9.1.0-1.el8.aarch64.rpm",
+                        "https://repo.mongodb.com/yum/redhat/8/mongodb-enterprise/development/aarch64/RPMS/mongodb-enterprise-unstable-cryptd-9.1.0-1.el8.aarch64.rpm"
+                    ],
+                    "target": "rhel8"
+                },
+                {
+                    "arch": "aarch64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/linux/mongodb-linux-aarch64-rhel8-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "21fdeb39257f1cc9e948fa3fd10c96586e5cdb03",
+                        "sha256": "78fb9c4e297d078b9043204e7fcb18f3efd0c33fb4a9946992a5f7d4f5624e17",
+                        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-aarch64-rhel8-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "targeted",
+                    "packages": [
+                        "https://repo.mongodb.org/yum/redhat/8/mongodb-org/development/aarch64/RPMS/mongodb-org-unstable-server-9.1.0-1.el8.aarch64.rpm",
+                        "https://repo.mongodb.org/yum/redhat/8/mongodb-org/development/aarch64/RPMS/mongodb-org-unstable-mongos-9.1.0-1.el8.aarch64.rpm"
+                    ],
+                    "target": "rhel8"
+                },
+                {
+                    "arch": "aarch64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-aarch64-enterprise-amazon2023-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "07ad5005b1e0a5de2d74018beaf55fdbf6eae23a",
+                        "sha256": "99fae4664a3c3f5924f38bf6af70c3287e17381da17d3ce76d019d7a27aac43d",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-aarch64-enterprise-amazon2023-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "5766f83662c7d0dbf7e1a2ae513e31e5409d240d",
+                        "sha256": "335617013fe717acf1d03ae19d2dad1791d04c20e83a090c80fd97764faeb017",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-aarch64-enterprise-amazon2023-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "939ab23879acc1d3091e633078df52de472e2db1",
+                        "sha256": "a2957951494bc2843e81635cf6ad2f0c075017cef96a38ef1ad1f9600fbf163c",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-aarch64-enterprise-amazon2023-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/yum/amazon/2023/mongodb-enterprise/development/aarch64/RPMS/mongodb-enterprise-unstable-server-9.1.0-1.amzn2023.aarch64.rpm",
+                        "https://repo.mongodb.com/yum/amazon/2023/mongodb-enterprise/development/aarch64/RPMS/mongodb-enterprise-unstable-mongos-9.1.0-1.amzn2023.aarch64.rpm",
+                        "https://repo.mongodb.com/yum/amazon/2023/mongodb-enterprise/development/aarch64/RPMS/mongodb-enterprise-unstable-cryptd-9.1.0-1.amzn2023.aarch64.rpm"
+                    ],
+                    "target": "amazon2023"
+                },
+                {
+                    "arch": "aarch64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/linux/mongodb-linux-aarch64-amazon2023-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "14c2882e4a220a9b8ee8b4bb6fd787ed98937b0c",
+                        "sha256": "e2e9c08a92940cfb22aae231b7c91728189fac9af8d0af177e1b0a0c7f603475",
+                        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-aarch64-amazon2023-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "targeted",
+                    "packages": [
+                        "https://repo.mongodb.org/yum/amazon/2023/mongodb-org/development/aarch64/RPMS/mongodb-org-unstable-server-9.1.0-1.amzn2023.aarch64.rpm",
+                        "https://repo.mongodb.org/yum/amazon/2023/mongodb-org/development/aarch64/RPMS/mongodb-org-unstable-mongos-9.1.0-1.amzn2023.aarch64.rpm"
+                    ],
+                    "target": "amazon2023"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-amazon2023-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "5964bac590aa833ecbfecc2cdc162eaf39c4ca70",
+                        "sha256": "b8ddfb18293fc83a04b23017e7cff08f5252ea49837469a102480d8cb94c45a4",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-linux-x86_64-enterprise-amazon2023-9.1.0-alpha1.tgz"
+                    },
+                    "crypt_shared": {
+                        "sha1": "dbd0ff39c0122a1a4a2309aa197c441e68966366",
+                        "sha256": "6aca27e4a012f1b4ad7a76bee2ee9cf9bc14323b68ba65a5b25660d50c4fbf23",
+                        "url": "https://downloads.mongodb.com/linux/mongo_crypt_shared_v1-linux-x86_64-enterprise-amazon2023-9.1.0-alpha1.tgz"
+                    },
+                    "cryptd": {
+                        "sha1": "776651f6da465a6f355b53019578ddefe377eca5",
+                        "sha256": "6f13295ecb3e99b2b3d802a378d5d75c801965d7a69a5530496378bbcb8cd8af",
+                        "url": "https://downloads.mongodb.com/linux/mongodb-cryptd-linux-x86_64-enterprise-amazon2023-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "enterprise",
+                    "packages": [
+                        "https://repo.mongodb.com/yum/amazon/2023/mongodb-enterprise/development/x86_64/RPMS/mongodb-enterprise-unstable-server-9.1.0-1.amzn2023.x86_64.rpm",
+                        "https://repo.mongodb.com/yum/amazon/2023/mongodb-enterprise/development/x86_64/RPMS/mongodb-enterprise-unstable-mongos-9.1.0-1.amzn2023.x86_64.rpm",
+                        "https://repo.mongodb.com/yum/amazon/2023/mongodb-enterprise/development/x86_64/RPMS/mongodb-enterprise-unstable-cryptd-9.1.0-1.amzn2023.x86_64.rpm"
+                    ],
+                    "target": "amazon2023"
+                },
+                {
+                    "arch": "x86_64",
+                    "archive": {
+                        "debug_symbols": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-amazon2023-debugsymbols-9.1.0-alpha1.tgz",
+                        "sha1": "50b37b5d2228d10a1edfb1c8dba247473bcff19e",
+                        "sha256": "2877ea87f1c533871bd2e3b284d6a45cd4190e21545c041b12bd227d18d904a6",
+                        "url": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-amazon2023-9.1.0-alpha1.tgz"
+                    },
+                    "edition": "targeted",
+                    "packages": [
+                        "https://repo.mongodb.org/yum/amazon/2023/mongodb-org/development/x86_64/RPMS/mongodb-org-unstable-server-9.1.0-1.amzn2023.x86_64.rpm",
+                        "https://repo.mongodb.org/yum/amazon/2023/mongodb-org/development/x86_64/RPMS/mongodb-org-unstable-mongos-9.1.0-1.amzn2023.x86_64.rpm"
+                    ],
+                    "target": "amazon2023"
+                }
+            ],
+            "githash": "61b78ca065cf7f67dab8bb5540f87c686a0a939a",
+            "lts_release": false,
+            "notes": "https://docs.mongodb.org/master/release-notes/9.1/",
+            "production_release": false,
+            "public_githash": "61b78ca065cf7f67dab8bb5540f87c686a0a939a",
+            "release_candidate": false,
+            "version": "9.1.0-alpha1"
+        },
+        {
             "changes": "https://jira.mongodb.org/issues/?jql=project%20%3D%20SERVER%20AND%20fixVersion%20%3D%20%229.0.9%22%20ORDER%20BY%20status%20DESC%2C%20priority%20DESC",
             "continuous_release": false,
             "current": true,
