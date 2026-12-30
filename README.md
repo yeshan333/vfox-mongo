@@ -8,7 +8,7 @@
 
 Install and switch between [MongoDB Community Server](https://www.mongodb.com/try/download/community-edition/releases/archive) versions on Linux, macOS and Windows with [vfox](https://vfox.dev/) or [mise](https://mise.jdx.dev/).
 
-MongoDB 6.0 removed the legacy `mongo` shell. This plugin installs the latest [mongosh](https://github.com/mongodb-js/mongosh) alongside the server by default. To pin the shell independently, set `MONGOSH_VERSION`:
+MongoDB 6.0 removed the legacy `mongo` shell. This plugin tries to install the latest stable [mongosh](https://github.com/mongodb-js/mongosh) alongside the server by default. To pin the shell independently, set `MONGOSH_VERSION` to `X.Y.Z` or `vX.Y.Z`:
 
 ```shell
 MONGOSH_VERSION=2.8.3 vfox install mongo@8.0.6
@@ -22,10 +22,14 @@ MONGOSH_VERSION=2.8.3 vfox install mongo@8.0.6
 
 </div>
 
-GitHub Actions refreshes the [server lists on Tuesdays](.github/workflows/update_mongo_versions.yaml) and the [shell list on Thursdays](.github/workflows/update_mongosh_versions.yaml). The plugin reads these lists through jsDelivr without calling the GitHub API at install time. With `vfox.cache`, it reuses each list for one hour. Mise reads the lists directly.
+GitHub Actions refreshes the [server lists on Tuesdays](.github/workflows/update_mongo_versions.yaml) and the [shell versions and checksums on Thursdays](.github/workflows/update_mongosh_versions.yaml). The shell sync adds SHA-256 digests from the official `mongodb-js/mongosh` GitHub release assets to [`lib/mongosh_checksums.txt`](lib/mongosh_checksums.txt). It stops for review if the digest of a known archive changes.
 
-1. `PreInstall` selects the server archive for your platform and reads its `.sha256` file from MongoDB. A missing, malformed or mismatched checksum stops installation.
-2. Once the runtime verifies and installs `mongod`, `PostInstall` downloads `mongosh` separately. The server checksum does not cover the shell. If this step fails, the plugin warns you and keeps the server installed.
+The plugin uses the bundled digest when available. It reads version lists and looks up missing digests through jsDelivr without calling the GitHub API at install time. With `vfox.cache`, it reuses each remote list for one hour. Mise reads the lists directly.
+
+1. `PreInstall` matches the exact server version (`X.Y.Z`, `X.Y.Z-rcN` or `X.Y.Z-alphaN`) to a Community build for your platform and reads its `.sha256` file from MongoDB. A missing, malformed or mismatched checksum stops installation.
+2. After the runtime verifies and installs `mongod`, `PostInstall` looks up the exact `mongosh` archive for the shell version, OS and architecture. Before extracting it, the plugin checks the downloaded file with `sha256sum` on Linux, `shasum -a 256` on macOS or `certutil.exe` on Windows. This also applies to older runtimes that download with `curl`.
+
+Some older versions in [`mongosh_versions.txt`](assets/mongosh_versions.txt) have no published digest. If the digest or verification tool is unavailable, or verification fails, the plugin warns you, removes the temporary download and leaves `mongod` installed. It never extracts an unverified shell.
 
 ## Usage
 
@@ -68,9 +72,10 @@ You can browse the maintained version lists under the [`assets/` directory](http
 
 ## Development and releases
 
-Run the offline checks from the repository root with Lua 5.4, vfox 1.1.1 and StyLua 2.5.2:
+Run the offline checks from the repository root with Python 3.10, Lua 5.4, vfox 1.1.1 and StyLua 2.5.2:
 
 ```shell
+python3 -m unittest discover -s tests
 lua tests/test_mongo_utils.lua
 lua tests/test_mongosh_utils.lua
 vfox plugin test .

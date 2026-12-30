@@ -224,6 +224,11 @@ assert_eq("darwin/arm64 stable", mongo_utils.find_matching_version("8.3.2", darw
 RUNTIME.osType = "darwin"
 RUNTIME.archType = "amd64"
 assert_eq("darwin/amd64 stable", mongo_utils.find_matching_version("8.3.2", darwin_versions), "macos-x86_64-8.3.2")
+local legacy = { "osx-x86_64-enterprise-4.0.28", "osx-ssl-x86_64-4.0.28" }
+assert_eq("darwin legacy community", mongo_utils.find_matching_version("4.0.28", legacy), legacy[2])
+local near_matches = { "macos-x86_64-18.3.2", "macos-x86_64-8x3x2", "macos-x86_64-enterprise-8.3.2" }
+assert_eq("darwin literal version and edition", mongo_utils.find_matching_version("8.3.2", near_matches), nil)
+assert_eq("darwin short version", mongo_utils.find_matching_version("3.2", darwin_versions), nil)
 
 -- macOS arm64 pre-release
 RUNTIME.osType = "darwin"

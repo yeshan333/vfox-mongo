@@ -6,12 +6,17 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   mise:
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: jdx/mise-action@v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
         with:
           install: false
           cache: false
@@ -32,11 +37,17 @@ jobs:
         os: [ubuntu-22.04, macos-latest, windows-2022]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: install Lua (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get install -y lua5.4
+
+      - name: Test the mongosh release list generator
+        if: runner.os == 'Linux'
+        run: python3 -m unittest discover -s tests
 
       - name: install Lua (macOS)
         if: runner.os == 'macOS'
@@ -83,28 +94,16 @@ jobs:
         os: [ubuntu-22.04, macos-latest, windows-2022]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
-      - name: install vfox (Linux)
-        if: runner.os == 'Linux'
-        run: |
-          echo "deb [trusted=yes] https://apt.fury.io/versionfox/ /" | sudo tee /etc/apt/sources.list.d/versionfox.list
-          sudo apt-get update
-          sudo apt-get install vfox
-
-      - name: install vfox (macOS)
-        if: runner.os == 'macOS'
-        run: |
-          brew tap version-fox/tap
-          brew install vfox
-
-      - name: install scoop (Windows)
-        if: runner.os == 'Windows'
-        uses: MinoruSekine/setup-scoop@v4
-
-      - name: install vfox (Windows)
-        if: runner.os == 'Windows'
-        run: scoop install vfox
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.1'
+          cache: false
+      - name: Install vfox from the checksummed Go module
+        run: go install github.com/version-fox/vfox@v1.1.1
 
       - name: Test hooks
         run: vfox plugin test .

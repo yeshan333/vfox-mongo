@@ -8,6 +8,7 @@ local http = require("http")
 --- @return table Version information
 function PLUGIN:PreInstall(ctx)
     local version_number = ctx.version
+    assert(mongo_utils.is_valid_version(version_number), "Invalid MongoDB version")
 
     -- Fetch the full platform-specific version list and find the best match
     -- for the current OS and architecture.

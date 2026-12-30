@@ -2,29 +2,87 @@ local versions = require("versions")
 
 local mongo_utils = {}
 
+local linux_arches =
+    { x86_64 = true, aarch64 = true, arm64 = true, ppc64le = true, s390x = true, i386 = true, i686 = true }
+local distros = { ubuntu = true, debian = true, rhel = true, suse = true, amazon = true }
+-- Historical targets still present in the server list.
+local legacy_targets = {
+    amazon = true,
+    amzn64 = true,
+    sunos5 = true,
+    ["ubuntu1410-clang"] = true,
+    linux_i686 = true,
+    linux_x86_64 = true,
+    windows_i686 = true,
+    windows_x86_64 = true,
+    ["windows_x86_64-2008plus"] = true,
+    ["windows_x86_64-2008plus-ssl"] = true,
+    ["windows_x86_64-2012plus"] = true,
+}
+
+local function build_platform(build)
+    local base = build:gsub("%-enterprise$", "")
+    if base == "windows-x86_64" then
+        return "windows"
+    elseif base == "macos-arm64" or base == "macos-x86_64" or base == "osx-x86_64" or build == "osx-ssl-x86_64" then
+        return "darwin"
+    end
+    local arch, target = build:match("^([a-z0-9_]+)%-(.+)$")
+    if not linux_arches[arch] then
+        return nil
+    end
+    target = target:match("^enterprise%-(.+)$") or target:match("^subscription%-(.+)$") or target
+    if distros[target:match("^([a-z]+)%d+$")] or legacy_targets[target] then
+        return "linux"
+    end
+end
+
+function mongo_utils.is_valid_version(version)
+    if type(version) ~= "string" then
+        return false
+    end
+    return version:match("^%d+%.%d+%.%d+$") ~= nil
+        or version:match("^%d+%.%d+%.%d+%-rc%d+$") ~= nil
+        or version:match("^%d+%.%d+%.%d+%-alpha%d+$") ~= nil
+end
+
 -- Extract the version number from a full platform-specific version string.
 -- e.g., "x86_64-ubuntu2404-8.3.2"        -> "8.3.2"
 -- e.g., "macos-arm64-8.3.0-rc5"           -> "8.3.0-rc5"
 -- e.g., "windows-x86_64-enterprise-8.2.1" -> "8.2.1"
-function mongo_utils.extract_version_number(version_str)
-    return string.match(version_str, "(%d+%.%d+%.%d+[%-%a%d]*)$")
+function mongo_utils.extract_version_number(version_str, os_type)
+    local build, version = version_str:match("^([a-z0-9_%-]+)%-(%d+%..+)$")
+    if not mongo_utils.is_valid_version(version) then
+        return nil
+    end
+    local platform = build_platform(build)
+    if platform and (not os_type or platform == os_type) then
+        return version
+    end
 end
 
--- Fetch all raw platform-specific version strings for the current OS.
-function mongo_utils.get_all_versions_raw()
-    local list, err = versions(RUNTIME.osType)
+local function server_versions(numbers_only)
+    local list, err = versions(RUNTIME.osType, function(line)
+        local version = mongo_utils.extract_version_number(line, RUNTIME.osType)
+        if version then
+            return numbers_only and version or line
+        end
+    end)
     assert(list, err)
     return list
 end
 
+-- Fetch all raw platform-specific version strings for the current OS.
+function mongo_utils.get_all_versions_raw()
+    return server_versions(false)
+end
+
 -- Return deduplicated, human-readable version numbers for `vfox search`.
 function mongo_utils.get_mongo_release_versions()
-    local all_versions = mongo_utils.get_all_versions_raw()
     local seen = {}
     local result = {}
-    for _, version_str in ipairs(all_versions) do
-        local ver = mongo_utils.extract_version_number(version_str)
-        if ver ~= nil and not seen[ver] then
+    for _, ver in ipairs(server_versions(true)) do
+        if not seen[ver] then
             seen[ver] = true
             table.insert(result, { version = ver })
         end
@@ -101,46 +159,30 @@ end
 -- when the exact detected distro is not found.
 -- Returns the full version string (e.g. "x86_64-ubuntu2204-8.3.2") or nil.
 function mongo_utils.find_matching_version(version_number, all_versions)
+    if not mongo_utils.is_valid_version(version_number) then
+        return nil
+    end
     local arch = mongo_utils.normalize_arch()
-
+    local builds = {}
     if RUNTIME.osType == "darwin" then
-        -- Community: macos-{arch}-{version}
-        local target = "macos-" .. arch .. "-" .. version_number
-        for _, v in ipairs(all_versions) do
-            if v == target then
-                return v
-            end
-        end
-        -- Fallback: any entry containing the arch and version
-        for _, v in ipairs(all_versions) do
-            local escaped = version_number:gsub("%-", "%%-")
-            if string.match(v, escaped .. "$") and string.find(v, arch, 1, true) then
-                return v
-            end
-        end
+        builds = { "macos-" .. arch, "osx-ssl-" .. arch, "osx-" .. arch }
     elseif RUNTIME.osType == "windows" then
-        -- Community: windows-x86_64-{version}
-        local target = "windows-x86_64-" .. version_number
-        for _, v in ipairs(all_versions) do
-            if v == target then
-                return v
-            end
-        end
+        builds = { "windows-" .. arch }
     elseif RUNTIME.osType == "linux" then
+        local targets = { "ubuntu2204", "ubuntu2004", "rhel8", "debian12", "amazon2023" }
         local linux_target = mongo_utils.detect_linux_target()
-        -- Try the detected distro first (community edition)
         if linux_target then
-            local target = arch .. "-" .. linux_target .. "-" .. version_number
-            for _, v in ipairs(all_versions) do
-                if v == target then
-                    return v
-                end
-            end
+            table.insert(targets, 1, linux_target)
         end
-        -- Fallback chain for common Linux distros
-        local fallbacks = { "ubuntu2204", "ubuntu2004", "rhel8", "debian12", "amazon2023" }
-        for _, fb in ipairs(fallbacks) do
-            local target = arch .. "-" .. fb .. "-" .. version_number
+        for _, target in ipairs(targets) do
+            table.insert(builds, arch .. "-" .. target)
+        end
+    end
+
+    -- Compare complete community build names literally, including legacy macOS names.
+    for _, build in ipairs(builds) do
+        if build_platform(build) == RUNTIME.osType then
+            local target = build .. "-" .. version_number
             for _, v in ipairs(all_versions) do
                 if v == target then
                     return v

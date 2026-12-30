@@ -11,19 +11,39 @@ on:
     types: [submitted]
 
 permissions:
-  contents: write
-  pull-requests: write
-  issues: write
-  actions: read
+  pull-requests: read
 
 jobs:
-  claude:
-    if: |
-      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
-      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
-      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||
-      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))
+  authorize:
+    if: >-
+      github.event.sender.type == 'User' && github.actor == github.triggering_actor &&
+      ((github.event.comment.user.login == github.actor && contains(github.event.comment.body, '@claude')) ||
+       (github.event.review.user.login == github.actor && contains(github.event.review.body, '@claude')) ||
+       (github.event_name == 'issues' && github.event.issue.user.login == github.actor &&
+        (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude'))))
     runs-on: ubuntu-latest
+    outputs:
+      allowed: ${{ steps.access.outputs.allowed }}
+    steps:
+      - id: access
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number || (github.event.issue.pull_request && github.event.issue.number) }}
+        run: |
+          set -euo pipefail
+          access=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$GITHUB_ACTOR/permission" --jq .permission)
+          [[ "$access" == write || "$access" == admin ]] || exit 0
+          if [[ -n "$PR" ]]; then
+            head=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .head.repo.full_name)
+            [[ "$head" == "$GITHUB_REPOSITORY" ]] || exit 0
+          fi
+          echo 'allowed=true' >> "$GITHUB_OUTPUT"
+
+  claude:
+    needs: authorize
+    if: needs.authorize.outputs.allowed == 'true' && github.actor == github.triggering_actor
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       pull-requests: read
@@ -31,13 +51,15 @@ jobs:
       id-token: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          fetch-depth: 1
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
       - name: Run Claude Code
         id: claude
-        uses: anthropics/claude-code-action@main
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         env:
           ANTHROPIC_BASE_URL: "${{ secrets.ANTHROPIC_BASE_URL }}"
         with:
+          include_comments_by_actor: ${{ github.actor }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

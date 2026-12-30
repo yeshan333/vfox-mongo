@@ -33,9 +33,18 @@ local plugin = require("vfox.test").load({
         end
         assert(request.url:match("/darwin_versions%.txt$"))
         requests = requests + 1
-        return { status_code = 200, body = "macos-x86_64-8.0.6\r\nmacos-arm64-8.0.6\r\nmacos-arm64-7.3.4\n" }
+        return {
+            status_code = 200,
+            body = "macos-x86_64-8.0.6\r\nmacos-arm64-8.0.6\r\nmacos-arm64-7.3.4\n"
+                .. "archives/macos-arm64-7.1.0\nwindows-x86_64-7.1.1\nmacos-arm64-7.1.2-preview\n",
+        }
     end,
 })
+
+local valid, message = pcall(function()
+    plugin:PreInstall({ version = "8.0.6.1" })
+end)
+assert(not valid and tostring(message):find("Invalid MongoDB version", 1, true) and requests == 0)
 
 local versions = plugin:Available({})
 assert(#versions == 2 and versions[1].version == "8.0.6" and versions[2].version == "7.3.4")
