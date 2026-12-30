@@ -49,6 +49,8 @@ vfox install mongo@8.0.6
 vfox use -g mongo@8.0.6
 ```
 
+`vfox install mongo@latest` selects the newest stable server release. To install an alpha or release candidate, specify its full version, for example `vfox install mongo@9.1.0-alpha1`.
+
 ### Install with mise
 
 The vfox-mongo plugin can also be used through [mise](https://mise.jdx.dev/), which supports vfox plugins.

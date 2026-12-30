@@ -77,14 +77,21 @@ function mongo_utils.get_all_versions_raw()
     return server_versions(false)
 end
 
--- Return deduplicated, human-readable version numbers for `vfox search`.
+-- vfox installs the first result for @latest. Keep the feed's newest-first
+-- order within each group, but never put an alpha or RC first.
 function mongo_utils.get_mongo_release_versions()
     local seen = {}
-    local result = {}
+    local result, prereleases = {}, {}
     for _, ver in ipairs(server_versions(true)) do
         if not seen[ver] then
             seen[ver] = true
-            table.insert(result, { version = ver })
+            local group = ver:find("-", 1, true) and prereleases or result
+            table.insert(group, { version = ver })
+        end
+    end
+    if #result > 0 then
+        for _, release in ipairs(prereleases) do
+            table.insert(result, release)
         end
     end
     return result
