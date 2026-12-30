@@ -127,11 +127,22 @@ jobs:
 
       - name: install mongo server by vfox-mongo plugin (Linux)
         if: runner.os == 'Linux'
+        env:
+          NO_COLOR: '1'
         run: |
           vfox install mongo@8.0.6
           eval "$(vfox activate bash)"
-          vfox use -g mongo@8.0.6
-          eval "$(vfox activate bash)"
+          for version in 8 8.0 8.0.6; do
+            vfox use -g "mongo@$version"
+            eval "$(vfox activate bash)"
+            vfox current | grep -Fx 'mongo -> 8.0.6'
+          done
+          if missing=$(vfox use -g mongo@9.9.9 2>&1); then
+            echo 'Unexpectedly selected an uninstalled MongoDB version'
+            exit 1
+          fi
+          echo "$missing"
+          [[ "$missing" == *'mongo@9.9.9 is not installed'* && "$missing" != *'stack traceback'* ]]
           echo "===============PATH==============="
           echo $PATH
           echo "===============PATH==============="
