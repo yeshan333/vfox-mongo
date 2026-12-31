@@ -77,14 +77,30 @@ function mongo_utils.get_all_versions_raw()
     return server_versions(false)
 end
 
--- Return deduplicated, human-readable version numbers for `vfox search`.
+-- vfox installs the first result for @latest. MongoDB's production_release flag
+-- distinguishes production from development versions even when both are X.Y.Z.
 function mongo_utils.get_mongo_release_versions()
+    local releases, err = versions("production", function(line)
+        return line:match("^%d+%.%d+%.%d+$")
+    end)
+    assert(releases, err)
+    local production = {}
+    for _, version in ipairs(releases) do
+        production[version] = true
+    end
+
     local seen = {}
-    local result = {}
+    local result, prereleases = {}, {}
     for _, ver in ipairs(server_versions(true)) do
         if not seen[ver] then
             seen[ver] = true
-            table.insert(result, { version = ver })
+            local group = production[ver] and result or prereleases
+            table.insert(group, { version = ver })
+        end
+    end
+    if #result > 0 then
+        for _, release in ipairs(prereleases) do
+            table.insert(result, release)
         end
     end
     return result

@@ -45,7 +45,7 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get install -y lua5.4
 
-      - name: Test the mongosh release list generator
+      - name: Test the MongoDB and mongosh release list generators
         if: runner.os == 'Linux'
         run: python3 -m unittest discover -s tests
 

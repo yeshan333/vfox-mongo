@@ -49,6 +49,10 @@ vfox install mongo@8.0.6
 vfox use -g mongo@8.0.6
 ```
 
+`vfox install mongo@latest` selects the newest server version in your platform's list that MongoDB marks as a production release. The weekly sync records `production_release: true` from MongoDB's [release feed](https://downloads.mongodb.org/full.json) in a [small list](lib/mongo_production_versions.txt). If the CDN cannot serve that list, the plugin uses the copy bundled with it.
+
+Some development releases have no suffix. To install one, an alpha or a release candidate, specify its full version, for example `vfox install mongo@8.1.3` or `vfox install mongo@9.1.0-alpha1`.
+
 ### Install with mise
 
 The vfox-mongo plugin can also be used through [mise](https://mise.jdx.dev/), which supports vfox plugins.
