@@ -14,6 +14,7 @@ env:
     assets/linux_versions.txt
     assets/darwin_versions.txt
     assets/windows_versions.txt
+    lib/mongo_production_versions.txt
 
 jobs:
   build:
@@ -59,7 +60,8 @@ jobs:
         run: |
           set -euo pipefail
           while IFS= read -r file; do
-            src="$RUNNER_TEMP/versions/${file##*/}"
+            # upload-artifact preserves assets/ and lib/ relative to their common root.
+            src="$RUNNER_TEMP/versions/$file"
             [[ -f "$src" && -s "$src" && ! -L "$src" ]]
             install -m 0644 "$src" "$file"
             git add -- "$file"

@@ -77,15 +77,24 @@ function mongo_utils.get_all_versions_raw()
     return server_versions(false)
 end
 
--- vfox installs the first result for @latest. Keep the feed's newest-first
--- order within each group, but never put an alpha or RC first.
+-- vfox installs the first result for @latest. MongoDB's production_release flag
+-- distinguishes production from development versions even when both are X.Y.Z.
 function mongo_utils.get_mongo_release_versions()
+    local releases, err = versions("production", function(line)
+        return line:match("^%d+%.%d+%.%d+$")
+    end)
+    assert(releases, err)
+    local production = {}
+    for _, version in ipairs(releases) do
+        production[version] = true
+    end
+
     local seen = {}
     local result, prereleases = {}, {}
     for _, ver in ipairs(server_versions(true)) do
         if not seen[ver] then
             seen[ver] = true
-            local group = ver:find("-", 1, true) and prereleases or result
+            local group = production[ver] and result or prereleases
             table.insert(group, { version = ver })
         end
     end
